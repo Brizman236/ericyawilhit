@@ -6,8 +6,43 @@
     <description>Recent content on Eric Yawilhit</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 28 May 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 27 Oct 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/en/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AWS Infrastructure as Code: Deploying TechSahel with Terraform</title>
+      <link>http://localhost:1313/en/posts/techsahel/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/en/posts/techsahel/</guid>
+      <description>Deploying a web application on AWS with Terraform: network design, EC2 hosting, PostgreSQL on RDS, image storage on S3, and permissions and secrets management.</description>
+    </item>
+    <item>
+      <title>Active Directory Hardening: Identity, Credential &amp; Authentication Protection (Part 3)</title>
+      <link>http://localhost:1313/en/posts/nexgen-lab3-part3/</link>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/en/posts/nexgen-lab3-part3/</guid>
+      <description>A practical implementation of Active Directory hardening from an IAM perspective, covering administrative tiering, gMSA migration, Windows LAPS, and authentication policy hardening.</description>
+    </item>
+    <item>
+      <title>Hardening Active Directory: Enterprise Access Model &amp; Administrative Tiering (Part 2)</title>
+      <link>http://localhost:1313/en/posts/nexgen-lab3-part2/</link>
+      <pubDate>Mon, 24 Aug 2026 23:24:00 +0000</pubDate>
+      <guid>http://localhost:1313/en/posts/nexgen-lab3-part2/</guid>
+      <description>Implementing Microsoft&amp;rsquo;s Enterprise Access Model in Active Directory through OU restructuring, administrative privilege delegation, and Deny Logon GPO enforcement.</description>
+    </item>
+    <item>
+      <title>Lab 3/5 (Part 1): The Emergency Active Directory Audit</title>
+      <link>http://localhost:1313/en/posts/nexgen-lab3-part1/</link>
+      <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/en/posts/nexgen-lab3-part1/</guid>
+      <description>Addressing the security risks of an SSO federating an unhardened directory, this technical guide details an emergency Active Directory audit. Through a hands-on lab using Wazuh, PowerShell, and GPOs, discover how to quantify identity vulnerabilities (Kerberoasting, missing tiering, insecure service accounts) before remediating the source directory.</description>
+    </item>
+    <item>
+      <title>Securing File Sharing: Implementing RBAC and JIT Provisioning with Keycloak and Nextcloud</title>
+      <link>http://localhost:1313/en/posts/nexgen-lab-2/</link>
+      <pubDate>Fri, 05 Jun 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/en/posts/nexgen-lab-2/</guid>
+      <description>Discover how to implement tight, automated role-based access control (RBAC). This hands-on guide walks through interconnecting Keycloak and Nextcloud via the Social Login app, passing the &amp;#39;groups&amp;#39; claim, and Just-In-Time (JIT) provisioning to dynamically partition team folders.</description>
+    </item>
     <item>
       <title>Federating Enterprise Identity: Deploying a Sovereign SSO Architecture with FreeIPA and Keycloak</title>
       <link>http://localhost:1313/en/posts/nexgen-lab-1/</link>
@@ -35,6 +70,14 @@
       <pubDate>Tue, 17 Mar 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/en/posts/declaration-cotonou/</guid>
       <description>African ministers signed the Cotonou Declaration with immense digital ambitions. But a fundamental infrastructure was forgotten: the PKI.</description>
+    </item>
+    <item>
+      <title>About</title>
+      <link>http://localhost:1313/en/about/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/en/about/</guid>
+      <description>&lt;p&gt;African digital sovereignty is a summit I&amp;rsquo;m setting out to climb. As a second-year undergraduate student, I&amp;rsquo;m not yet an expert, but I&amp;rsquo;m a passionate practitioner building, day by day, the building blocks of my future expertise.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;My playground: the Labs.&lt;/strong&gt; Convinced that theory alone isn&amp;rsquo;t enough, I&amp;rsquo;ve expanded my learning from &lt;strong&gt;PKI&lt;/strong&gt; (certificate management) to &lt;strong&gt;IAM&lt;/strong&gt; (Identity &amp;amp; Access Management). I document my progress by designing virtual architectures where I simulate real-world environments: directory centralization, SSO, MFA, and securing the identity lifecycle.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

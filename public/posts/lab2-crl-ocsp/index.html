@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<html lang="fr" dir="auto" data-theme="auto">
 
 <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="noindex, nofollow">
-<title>Lab 2 — CRL and OCSP: Implementing Revocation in a PKI with OpenSSL | Eric Yawilhit</title>
+<title>Lab 2 — CRL et OCSP : Implémenter la révocation dans une PKI avec OpenSSL | Eric Yawilhit</title>
 <meta name="keywords" content="PKI, OpenSSL, CRL, OCSP, Lab">
-<meta name="description" content="How to implement CRL and OCSP in a complete PKI with OpenSSL. Certificate revocation, OCSP Responder, and Apache Reverse Proxy.">
+<meta name="description" content="Comment implémenter CRL et OCSP dans une PKI complète avec OpenSSL. Révocation de certificats, OCSP Responder et Reverse Proxy Apache.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/posts/lab2-crl-ocsp/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.5083c33685a4ff88abc5bb13716bb4788ec50e34c345d05338b935588efeb34a.css" integrity="sha256-UIPDNoWk/4irxbsTcWu0eI7FDjTDRdBTOLk1WI7&#43;s0o=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.b5fd263ccae51d606533024090f1c905cbe0c43031a573aaf3816fbfe03073ad.css" integrity="sha256-tf0mPMrlHWBlMwJAkPHJBcvgxDAxpXOq84Fvv&#43;Awc60=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-96x96.png">
@@ -18,8 +18,8 @@
 <link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="fr" href="http://localhost:1313/fr/posts/lab2-crl-ocsp/">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/lab2-crl-ocsp/">
+<link rel="alternate" hreflang="fr" href="http://localhost:1313/posts/lab2-crl-ocsp/">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/en/posts/lab2-crl-ocsp/">
 <noscript>
     <style>
         #theme-toggle,
@@ -138,26 +138,26 @@
                 </button>
                     <ul class="lang-switch"><li>|</li>
                         <li>
-                            <a href="http://localhost:1313/fr/" title="FR"
-                                aria-label="FR">Fr</a>
+                            <a href="http://localhost:1313/en/" title="EN"
+                                aria-label="EN">En</a>
                         </li>
                     </ul>
             </div>
         </div>
         <ul id="menu">
             <li>
-                <a href="http://localhost:1313/about/" title="About">
-                    <span>About</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/posts/" title="Posts">
-                    <span>Posts</span>
+                <a href="http://localhost:1313/posts/" title="Articles">
+                    <span>Articles</span>
                 </a>
             </li>
             <li>
                 <a href="http://localhost:1313/tags/" title="Tags">
                     <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="À propos">
+                    <span>À propos</span>
                 </a>
             </li>
         </ul>
@@ -169,291 +169,337 @@
   <header class="post-header">
     
     <h1 class="post-title entry-hint-parent">
-      Lab 2 — CRL and OCSP: Implementing Revocation in a PKI with OpenSSL
+      Lab 2 — CRL et OCSP : Implémenter la révocation dans une PKI avec OpenSSL
     </h1>
     <div class="post-description">
-      How to implement CRL and OCSP in a complete PKI with OpenSSL. Certificate revocation, OCSP Responder, and Apache Reverse Proxy.
+      Comment implémenter CRL et OCSP dans une PKI complète avec OpenSSL. Révocation de certificats, OCSP Responder et Reverse Proxy Apache.
     </div>
-    <div class="post-meta"><span title='2026-03-19 00:00:00 +0000 UTC'>March 19, 2026</span>&nbsp;|&nbsp;<span>Translations:</span>
+    <div class="post-meta"><span title='2026-03-19 00:00:00 +0000 UTC'>19 mars 2026</span>&nbsp;|&nbsp;<span>Traductions:</span>
 <ul class="i18n_list">
     <li>
-        <a href="http://localhost:1313/fr/posts/lab2-crl-ocsp/">Fr</a>
+        <a href="http://localhost:1313/en/posts/lab2-crl-ocsp/">En</a>
     </li>
 </ul>
 
 </div>
   </header> 
 <figure class="entry-cover">
-        <img loading="eager" src="http://localhost:1313/images/lab2-cover.png" alt="Lab 2 — CRL and OCSP">
+        <img loading="eager" src="http://localhost:1313/images/lab2-cover.png" alt="Lab 2 — CRL et OCSP">
         
-</figure>
-  <div class="post-content"><h2 id="context--objectives">Context &amp; Objectives<a hidden class="anchor" aria-hidden="true" href="#context--objectives">#</a></h2>
-<p>In <a href="https://github.com/Brizman236/Home-Labs/blob/main/PKI%20TLS%20Lab/Documentation.md">Lab 1</a>,  I configured a complete PKI architecture consisting of a <strong>Root CA</strong>, an <strong>Intermediate CA</strong>, and a WEB server using <strong>HTTPS</strong>. The trust chain was successfully validated from a Windows client.</p>
-<p>However, this infrastructure has a <strong>critical gap</strong>: <strong>the absence of a certificate revocation mechanism</strong>. In the current state of the Lab, if the WEB server&rsquo;s private key is compromised before its expiration date, the client will continue to trust the certificate as long as it has not yet expired. This could lead to a <strong>Man-In-The-Middle</strong> attack. The risk concerns not only the WEB server&rsquo;s private key, but also the private key of the <strong>Intermediate CA</strong>. Therefore, a <strong>revocation</strong> mechanism must be implemented to reduce the risk.</p>
-<p>This second lab addresses this gap by introducing the two standard certificate revocation mechanisms:</p>
+</figure><div class="toc">
+    <details  open>
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table des matières</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#contexte--objectifs" aria-label="Contexte &amp; Objectifs">Contexte &amp; Objectifs</a></li>
+                <li>
+                    <a href="#topologie" aria-label="Topologie">Topologie</a></li>
+                <li>
+                    <a href="#configuration-r%c3%a9seau" aria-label="Configuration Réseau">Configuration Réseau</a></li>
+                <li>
+                    <a href="#phase-1--reconstruction-de-la-pki" aria-label="PHASE 1 : Reconstruction de la PKI">PHASE 1 : Reconstruction de la PKI</a><ul>
+                        
+                <li>
+                    <a href="#phase-11--cr%c3%a9ation-du-root-ca" aria-label="Phase 1.1 : Création du Root CA">Phase 1.1 : Création du Root CA</a></li>
+                <li>
+                    <a href="#phase-12--cr%c3%a9ation-de-lintermediate-ca" aria-label="Phase 1.2 : Création de l&rsquo;Intermediate CA">Phase 1.2 : Création de l&rsquo;Intermediate CA</a></li>
+                <li>
+                    <a href="#phase-13--r%c3%a9%c3%a9mission-du-certificat-du-serveur-web" aria-label="Phase 1.3 : Réémission du certificat du serveur WEB">Phase 1.3 : Réémission du certificat du serveur WEB</a></li></ul>
+                </li>
+                <li>
+                    <a href="#phase-2--crl--ocsp" aria-label="PHASE 2 : CRL &amp; OCSP">PHASE 2 : CRL &amp; OCSP</a><ul>
+                        <ul>
+                        
+                <li>
+                    <a href="#configuration-du-serveur-web" aria-label="Configuration du serveur web">Configuration du serveur web</a></li>
+                <li>
+                    <a href="#g%c3%a9n%c3%a9ration-du-crl-sur-le-subca" aria-label="Génération du CRL sur le SubCA">Génération du CRL sur le SubCA</a></li>
+                <li>
+                    <a href="#configuration-du-ocsp-responder" aria-label="Configuration du OCSP Responder">Configuration du OCSP Responder</a></li>
+                <li>
+                    <a href="#test-de-r%c3%a9vocation" aria-label="Test de révocation">Test de révocation</a></li>
+                <li>
+                    <a href="#pki-publique--pki-priv%c3%a9e" aria-label="PKI publique &amp; PKI privée">PKI publique &amp; PKI privée</a>
+                </li>
+            </ul>
+            </ul>
+            </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><h2 id="contexte--objectifs">Contexte &amp; Objectifs<a hidden class="anchor" aria-hidden="true" href="#contexte--objectifs">#</a></h2>
+<p>Dans le <a href="https://github.com/Brizman236/Home-Labs/blob/main/PKI%20TLS%20Lab/Documentation.md">Lab 1</a>,  j&rsquo;ai configuré une architecture PKI complète comportant une <strong>Root CA</strong>, un <strong>Intermediate CA</strong> et un Seveur WEB utilisant du <strong>HTTPS</strong>. La chaîne de confiance a été validée avec succès depuis un client Windows.</p>
+<p>Cependant cette infrastructure présente une <strong>lacune critique</strong> : <strong>absence d&rsquo;un mécanisme de révocation de certificat</strong>. Dans l&rsquo;état actuel du Lab, si la clé privée du serveur WEB vient à être compromise avant la date d&rsquo;expiration, le client fera toujours confiance au certificat si celui-ci n&rsquo;a pas encore atteint sa date d&rsquo;expiration. Cela conduira à une attaque de <strong>Man In The Middle</strong>. Non seulement le risque se présente du côté de la clé privée du serveur WEB, mais aussi du côté de celle de l&rsquo;<strong>Intermediate CA</strong>. De ce fait un mécanisme de <strong>révocation</strong> doit être implémenté pour réduire le risque.</p>
+<p>Ce second lab vient combler cette lacune en introduisant les deux mécanismes standards de révocation des certificats :</p>
 <ul>
-<li><strong>CRL (Certificate Revocation List)</strong> — a blacklist periodically published by a CA, listing revoked certificates</li>
-<li><strong>OCSP (Online Certificate Status Protocol)</strong> — a real-time verification service that makes it possible to instantly determine the status of a certificate</li>
+<li><strong>CRL (Certificate Revocation List)</strong> — une liste noire publiée périodiquement par une CA, listant les certificats révoqués</li>
+<li><strong>OCSP (Online Certificate Status Protocol)</strong> — un service de vérification en temps réel permettant de connaître instantanément le statut d&rsquo;un certificat</li>
 </ul>
-<p>Implementing these mechanisms also requires redesigning the existing PKI architecture. Indeed, Lab 1 used the <code>openssl x509</code> command to sign certificates — a manual approach that does not maintain a record of issued certificates. Revocation requires the use of <code>openssl ca</code>, which maintains an <code>index.txt</code> file serving as a certificate database and allowing certificates to be revoked.</p>
-<p>The objectives of this lab are therefore to:</p>
+<p>L&rsquo;implémentation de ces mécanismes nécessite également une refonte de l&rsquo;architecture PKI existante. En effet, le Lab 1 utilisait la commande <code>openssl x509</code> pour signer les certificats — une approche manuelle qui ne tient aucun registre des certificats émis. La révocation exige l&rsquo;utilisation de <code>openssl ca</code>, qui maintient un fichier <code>index.txt</code> servant de base de données des certificats et permettant leur révocation.</p>
+<p>Ce lab a donc pour objectifs de :</p>
 <ul>
-<li>Rebuild the PKI with <code>openssl ca</code> to have a complete registry</li>
-<li>Configure the <strong>CDP (CRL Distribution Point)</strong> in the certificates</li>
-<li>Deploy and test the <strong>CRL</strong></li>
-<li>Deploy and test the <strong>OCSP Responder</strong></li>
-<li>Validate revocation in real time from the Windows client</li>
+<li>Reconstruire la PKI avec <code>openssl ca</code> pour disposer d&rsquo;un registre complet</li>
+<li>Configurer le <strong>CDP (CRL Distribution Point)</strong> dans les certificats</li>
+<li>Déployer et tester la <strong>CRL</strong></li>
+<li>Déployer et tester l&rsquo;<strong>OCSP Responder</strong></li>
+<li>Valider la révocation en temps réel depuis le client Windows</li>
 </ul>
 <hr>
 <h2 id="topologie">Topologie<a hidden class="anchor" aria-hidden="true" href="#topologie">#</a></h2>
 <p><img alt="Topologie Lab 2" loading="lazy" src="/images/topologie-lab2-crl-ocsp.png"></p>
 <hr>
-<h2 id="network-configuration">Network Configuration<a hidden class="anchor" aria-hidden="true" href="#network-configuration">#</a></h2>
+<h2 id="configuration-réseau">Configuration Réseau<a hidden class="anchor" aria-hidden="true" href="#configuration-réseau">#</a></h2>
 <table>
 	<thead>
 			<tr>
-					<th>Machines Hostname IP Domain Name</th>
-					<th></th>
-					<th></th>
-					<th></th>
+					<th style="text-align: center">Machines</th>
+					<th style="text-align: center">Hostname</th>
+					<th style="text-align: center">IP</th>
+					<th style="text-align: center">Nom de domaine</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>Root CA</td>
-					<td>RootCA</td>
-					<td>192.168.122.20</td>
-					<td>rootca1.cyber.lab</td>
+					<td style="text-align: center">Root CA</td>
+					<td style="text-align: center">RootCA</td>
+					<td style="text-align: center">192.168.122.20</td>
+					<td style="text-align: center">rootca1.cyber.lab</td>
 			</tr>
 			<tr>
-					<td>Intermediate CA</td>
-					<td>SubCA</td>
-					<td>192.168.122.40</td>
-					<td>subca1.cyber.lab</td>
+					<td style="text-align: center">Intermediate CA</td>
+					<td style="text-align: center">SubCA</td>
+					<td style="text-align: center">192.168.122.40</td>
+					<td style="text-align: center">subca1.cyber.lab</td>
 			</tr>
 			<tr>
-					<td>Web Server</td>
-					<td>web</td>
-					<td>192.168.122.30</td>
-					<td><a href="http://www.cyber.lab">www.cyber.lab</a> crl.cyber.lab</td>
+					<td style="text-align: center">Serveur Web</td>
+					<td style="text-align: center">web</td>
+					<td style="text-align: center">192.168.122.30</td>
+					<td style="text-align: center"><a href="https://www.cyber.lab">www.cyber.lab</a> crl.cyber.lab</td>
 			</tr>
 			<tr>
-					<td>Windows Client</td>
-					<td>-</td>
-					<td>DHCP</td>
-					<td>-</td>
+					<td style="text-align: center">Client Windows</td>
+					<td style="text-align: center">-</td>
+					<td style="text-align: center">DHCP</td>
+					<td style="text-align: center">-</td>
 			</tr>
 	</tbody>
 </table>
 <hr>
-<h2 id="phase-1-pki-reconstruction">PHASE 1: PKI Reconstruction<a hidden class="anchor" aria-hidden="true" href="#phase-1-pki-reconstruction">#</a></h2>
-<h3 id="phase-11-root-ca-creation">Phase 1.1: Root CA Creation<a hidden class="anchor" aria-hidden="true" href="#phase-11-root-ca-creation">#</a></h3>
-<pre tabindex="0"><code># Folder structure
-mkdir -p ~/pki/root/{private,certs,crl,csr,newcerts}
-
-# Protect the private key directory
-chmod 700 ~/pki/root/private
-
-# Issued certificates registry 
-touch ~/pki/root/index.txt
-
-# Serial number — starts at 01 
-echo 01 &gt; ~/pki/root/serial 
-
-# CRL number 
-echo 01 &gt; ~/pki/root/crlnumber
-
-# Create the configuration file
-nano pki/root/root.cnf
-</code></pre><pre tabindex="0"><code>[ ca ]
-default_ca = CA_default
-
-[ CA_default ]
-dir               = /root/pki/root
-certs             = $dir/certs
-crl_dir           = $dir/crl
-new_certs_dir     = $dir/newcerts
-database          = $dir/index.txt
-serial            = $dir/serial
-crlnumber         = $dir/crlnumber
-private_key       = $dir/private/root.key
-certificate       = $dir/certs/root.crt
-crl               = $dir/crl/root.crl
-default_md        = sha256
-default_days      = 3650
-default_crl_days  = 30
-policy            = policy_strict
-
-[ policy_strict ]
-countryName             = match
-stateOrProvinceName     = match
-organizationName        = match
-commonName              = supplied
-
-[ req ]
-default_bits        = 4096
-prompt              = no
-default_md          = sha256
-distinguished_name  = dn
-
-[ dn ]
-C  = SN
-ST = Senegal
-O  = Cyber Lab
-CN = Lab Root CA
-
-[ v3_root_ca ]
-basicConstraints = critical, CA:true
-keyUsage = critical, keyCertSign, cRLSign
-subjectKeyIdentifier = hash
-authorityKeyIdentifier = keyid:always, issuer
-
-[ v3_intermediate_ca ]
-basicConstraints = critical, CA:true, pathlen:0
-keyUsage = critical, keyCertSign, cRLSign
-subjectKeyIdentifier = hash
-crlDistributionPoints = URI:http://crl.cyber.lab/crl/root.crl
-authorityInfoAccess = OCSP;URI:http://crl.cyber.lab/ocsp/root
-
-[ ocsp ]
-basicConstraints = CA:FALSE
-keyUsage = critical, digitalSignature
-extendedKeyUsage = OCSPSigning
-subjectKeyIdentifier = hash
-</code></pre><p>The <code>.cnf</code> file of a <strong>CA</strong> is its issuance policy; it defines all the types of certificates it is authorized to issue. In our case, the <code>.cnf</code> file defines the extensions for the RootCA (<code>v3_root_ca</code>) and SubCA (<code>v3_intermediate_ca</code>) certificates.</p>
+<h2 id="phase-1--reconstruction-de-la-pki">PHASE 1 : Reconstruction de la PKI<a hidden class="anchor" aria-hidden="true" href="#phase-1--reconstruction-de-la-pki">#</a></h2>
+<h3 id="phase-11--création-du-root-ca">Phase 1.1 : Création du Root CA<a hidden class="anchor" aria-hidden="true" href="#phase-11--création-du-root-ca">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Structure des dossiers</span>
+</span></span><span style="display:flex;"><span>mkdir -p ~/pki/root/<span style="color:#f92672">{</span>private,certs,crl,csr,newcerts<span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Protéger le dossier de la clé privée</span>
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">700</span> ~/pki/root/private
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Registre des certificats émis </span>
+</span></span><span style="display:flex;"><span>touch ~/pki/root/index.txt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Numéro de série — commence à 01 </span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#ae81ff">01</span> &gt; ~/pki/root/serial 
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Numéro de CRL </span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#ae81ff">01</span> &gt; ~/pki/root/crlnumber
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Création du fichier de configuration</span>
+</span></span><span style="display:flex;"><span>nano pki/root/root.cnf
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[ ca ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_ca</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">CA_default</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ CA_default ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">dir</span>               <span style="color:#f92672">=</span> <span style="color:#e6db74">/root/pki/root</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">certs</span>             <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/certs</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">crl_dir</span>           <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/crl</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">new_certs_dir</span>     <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/newcerts</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">database</span>          <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/index.txt</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">serial</span>            <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/serial</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">crlnumber</span>         <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/crlnumber</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">private_key</span>       <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/private/root.key</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">certificate</span>       <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/certs/root.crt</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">crl</span>               <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/crl/root.crl</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_md</span>        <span style="color:#f92672">=</span> <span style="color:#e6db74">sha256</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_days</span>      <span style="color:#f92672">=</span> <span style="color:#e6db74">3650</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_crl_days</span>  <span style="color:#f92672">=</span> <span style="color:#e6db74">30</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">policy</span>            <span style="color:#f92672">=</span> <span style="color:#e6db74">policy_strict</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ policy_strict ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">countryName</span>             <span style="color:#f92672">=</span> <span style="color:#e6db74">match</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">stateOrProvinceName</span>     <span style="color:#f92672">=</span> <span style="color:#e6db74">match</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">organizationName</span>        <span style="color:#f92672">=</span> <span style="color:#e6db74">match</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">commonName</span>              <span style="color:#f92672">=</span> <span style="color:#e6db74">supplied</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ req ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_bits</span>        <span style="color:#f92672">=</span> <span style="color:#e6db74">4096</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">prompt</span>              <span style="color:#f92672">=</span> <span style="color:#e6db74">no</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_md</span>          <span style="color:#f92672">=</span> <span style="color:#e6db74">sha256</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">distinguished_name</span>  <span style="color:#f92672">=</span> <span style="color:#e6db74">dn</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ dn ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">C</span>  <span style="color:#f92672">=</span> <span style="color:#e6db74">SN</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ST</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">Senegal</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">O</span>  <span style="color:#f92672">=</span> <span style="color:#e6db74">Cyber Lab</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">CN</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">Lab Root CA</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ v3_root_ca ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">basicConstraints</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">critical, CA:true</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">keyUsage</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">critical, keyCertSign, cRLSign</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">subjectKeyIdentifier</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">hash</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">authorityKeyIdentifier</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">keyid:always, issuer</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ v3_intermediate_ca ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">basicConstraints</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">critical, CA:true, pathlen:0</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">keyUsage</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">critical, keyCertSign, cRLSign</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">subjectKeyIdentifier</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">hash</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">crlDistributionPoints</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">URI:http://crl.cyber.lab/crl/root.crl</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">authorityInfoAccess</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">OCSP;URI:http://crl.cyber.lab/ocsp/root</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ ocsp ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">basicConstraints</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">CA:FALSE</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">keyUsage</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">critical, digitalSignature</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">extendedKeyUsage</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">OCSPSigning</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">subjectKeyIdentifier</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">hash</span>
+</span></span></code></pre></div><p>Le fichier <code>.cnf</code> d&rsquo;une <strong>CA</strong> est sa politique d&rsquo;émission, il définit tous les types de certificats qu&rsquo;elle est autorisée à produire. Dans notre cas ici, le fichier <code>.cnf</code> définit les extensions pour les certificats du RootCA (<code>v3_root_ca</code>) et du SubCA (<code>v3_intermediate_ca</code>).</p>
 <ul>
-<li><code>crlDistributionPoints</code> specifies the endpoint from which the CRL can be retrieved, as does <code>authorityInfoAccess</code> for OCSP</li>
-<li>the <code>keyUsage</code> <code>cRLSign</code> specifies that this authority&rsquo;s private key can sign CRLs</li>
+<li><code>crlDistributionPoints</code>  spécifie l&rsquo;endpoint duquel l&rsquo;on peut récupérer le CRL de même que le <code>authorityInfoAccess</code> pour le OSCP</li>
+<li>le <code>keyUsage</code>  <code>cRLSign</code> spécifie que la clé privée de cette autorité peut signer des CRL</li>
 </ul>
-<p>With the configuration file in place, we can now generate the Root CA:</p>
-<pre tabindex="0"><code># Private key PEM pass : JG/IpvS3gxqzKg5J
-openssl genrsa -aes256 -out ~/pki/root/private/root.key 4096
-chmod 400 ~/pki/root/private/root.key
-
-# Self-signed certificate
-openssl req -config ~/pki/root/root.cnf \
-  -key ~/pki/root/private/root.key \
-  -new -x509 -days 7300 -sha256 \
-  -extensions v3_root_ca \
-  -out ~/pki/root/certs/root.crt
-</code></pre><hr>
-<h3 id="phase-12-intermediate-ca-creation">Phase 1.2: Intermediate CA Creation<a hidden class="anchor" aria-hidden="true" href="#phase-12-intermediate-ca-creation">#</a></h3>
-<pre tabindex="0"><code># Folder structure
-mkdir -p ~/pki/intermediate/{private,certs,crl,csr,newcerts}
-chmod 700 ~/pki/intermediate/private
-
-touch ~/pki/intermediate/index.txt
-echo 01 &gt; ~/pki/intermediate/serial
-echo 01 &gt; ~/pki/intermediate/crlnumber
-
-# Create the configuration file
-nano ~/pki/intermediate/intermediate.cnf
-</code></pre><pre tabindex="0"><code>[ ca ]
-default_ca = CA_default
-
-[ CA_default ]
-dir               = /root/pki/intermediate
-certs             = $dir/certs
-crl_dir           = $dir/crl
-new_certs_dir     = $dir/newcerts
-database          = $dir/index.txt
-serial            = $dir/serial
-crlnumber         = $dir/crlnumber
-private_key       = $dir/private/intermediate.key
-certificate       = $dir/certs/intermediate.crt
-crl               = $dir/crl/intermediate.crl
-default_md        = sha256
-default_days      = 365
-default_crl_days  = 7
-policy            = policy_loose
-
-[ policy_loose ]
-countryName             = optional
-stateOrProvinceName     = optional
-organizationName        = optional
-commonName              = supplied
-
-[ req ]
-default_bits        = 4096
-prompt              = no
-default_md          = sha256
-distinguished_name  = dn
-
-[ dn ]
-C  = SN
-ST = Senegal
-L  = Dakar
-O  = Cyber Lab
-CN = Lab Intermediate CA
-
-[ server_cert ]
-basicConstraints = CA:FALSE
-keyUsage = critical, digitalSignature, keyEncipherment
-extendedKeyUsage = serverAuth
-subjectKeyIdentifier = hash
-crlDistributionPoints = URI:http://crl.cyber.lab/crl/intermediate.crl
-authorityInfoAccess = OCSP;URI:http://crl.cyber.lab/ocsp/intermediate
-subjectAltName = DNS:www.cyber.lab
-
-[ ocsp ]
-basicConstraints = CA:FALSE
-keyUsage = critical, digitalSignature
-extendedKeyUsage = OCSPSigning
-subjectKeyIdentifier = hash
-</code></pre><p>We will now generate the private key and CSR for the Intermediate CA and then transfer it to the RootCA:</p>
-<pre tabindex="0"><code># Private key Pass PEM : +ptIxeoDsc+kVzer
-openssl genrsa -aes256  -out ~/pki/intermediate/private/intermediate.key 4096 
-chmod 400 ~/pki/intermediate/private/intermediate.key 
-
-# Generate the CSR 
-openssl req -config ~/pki/intermediate/intermediate.cnf -new -sha256 -key ~/pki/intermediate/private/intermediate.key -out ~/pki/intermediate/csr/intermediate.csr
-
-# Copy the CSR to the RootCA
-scp ~/pki/intermediate/csr/intermediate.csr  root@rootca1.cyber.lab:~/
-</code></pre><p>Now, from the Root CA, we will create and sign the Intermediate CA certificate and send it back:</p>
-<pre tabindex="0"><code># Certificate creation 
-openssl ca -config ~/pki/root/root.cnf \
-  -extensions v3_intermediate_ca \
-  -days 3650 -notext -md sha256 \
-  -in ~/intermediate.csr \
-  -out ~/intermediate.crt
-
-# Send the certificate to the Intermediate CA
-scp ~/intermediate.crt  root@subca1.cyber.lab:~/pki/intermediate/certs
-</code></pre><hr>
-<h3 id="phase-13-reissuing-the-web-server-certificate">Phase 1.3: Reissuing the WEB Server Certificate<a hidden class="anchor" aria-hidden="true" href="#phase-13-reissuing-the-web-server-certificate">#</a></h3>
-<p>Previously, we generated the web server&rsquo;s private key in <code>/etc/ssl/lab/private</code> and the CSR in <code>/etc/ssl/lab/webserver.csr</code>. We will now transfer this CSR to the SubCA and issue the web server certificate:</p>
-<pre tabindex="0"><code>scp /etc/ssl/lab/webserver.csr root@subca1.cyber.lab:~/
-
-# On the SubCA
-openssl ca -config ~/pki/intermediate/intermediate.cnf \
-  -extensions server_cert \
-  -days 365 -notext -md sha256 \
-  -in ~/webserver.csr \
-  -out ~/webserver.crt
-  
-# Create the trust chain
-cat ~/pki/intermediate/certs/intermediate.crt webserver.crt &gt; ca-chain
-
-# Transfer the certificate and trust chain to the WEB Server
-scp webserver.crt root@www.cyber.lab:/etc/ssl/lab/certs/
-scp ca-chain.crt root@www.cyber.lab:/etc/ssl/lab/certs/
-</code></pre><hr>
-<h2 id="phase-2-crl--ocsp">PHASE 2: CRL &amp; OCSP<a hidden class="anchor" aria-hidden="true" href="#phase-2-crl--ocsp">#</a></h2>
-<p>During the previous configurations, we issued the certificates with their <strong>CRL Distribution Points</strong> (CDP) and the OCSP Responder endpoint. Each certificate is issued with a CDP containing the CRL of its issuer.
-In this phase, we will configure the WEB server to host the CRLs and the OCSP Responder, generate the SubCA&rsquo;s CRL, configure the OCSP Responder, and perform a revocation test.</p>
+<p>Avec le fichier de configuration nous allons maintenant générer la Root CA :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Clé privée PEM pass : JG/IpvS3gxqzKg5J</span>
+</span></span><span style="display:flex;"><span>openssl genrsa -aes256 -out ~/pki/root/private/root.key <span style="color:#ae81ff">4096</span>
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">400</span> ~/pki/root/private/root.key
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Certificat auto-signé</span>
+</span></span><span style="display:flex;"><span>openssl req -config ~/pki/root/root.cnf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -key ~/pki/root/private/root.key <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -new -x509 -days <span style="color:#ae81ff">7300</span> -sha256 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -extensions v3_root_ca <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -out ~/pki/root/certs/root.crt
+</span></span></code></pre></div><hr>
+<h3 id="phase-12--création-de-lintermediate-ca">Phase 1.2 : Création de l&rsquo;Intermediate CA<a hidden class="anchor" aria-hidden="true" href="#phase-12--création-de-lintermediate-ca">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Structure de dossier</span>
+</span></span><span style="display:flex;"><span>mkdir -p ~/pki/intermediate/<span style="color:#f92672">{</span>private,certs,crl,csr,newcerts<span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">700</span> ~/pki/intermediate/private
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>touch ~/pki/intermediate/index.txt
+</span></span><span style="display:flex;"><span>echo <span style="color:#ae81ff">01</span> &gt; ~/pki/intermediate/serial
+</span></span><span style="display:flex;"><span>echo <span style="color:#ae81ff">01</span> &gt; ~/pki/intermediate/crlnumber
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Création du fichier de configuration</span>
+</span></span><span style="display:flex;"><span>nano ~/pki/intermediate/intermediate.cnf
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[ ca ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_ca</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">CA_default</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ CA_default ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">dir</span>               <span style="color:#f92672">=</span> <span style="color:#e6db74">/root/pki/intermediate</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">certs</span>             <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/certs</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">crl_dir</span>           <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/crl</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">new_certs_dir</span>     <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/newcerts</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">database</span>          <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/index.txt</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">serial</span>            <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/serial</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">crlnumber</span>         <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/crlnumber</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">private_key</span>       <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/private/intermediate.key</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">certificate</span>       <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/certs/intermediate.crt</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">crl</span>               <span style="color:#f92672">=</span> <span style="color:#e6db74">$dir/crl/intermediate.crl</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_md</span>        <span style="color:#f92672">=</span> <span style="color:#e6db74">sha256</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_days</span>      <span style="color:#f92672">=</span> <span style="color:#e6db74">365</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_crl_days</span>  <span style="color:#f92672">=</span> <span style="color:#e6db74">7</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">policy</span>            <span style="color:#f92672">=</span> <span style="color:#e6db74">policy_loose</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ policy_loose ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">countryName</span>             <span style="color:#f92672">=</span> <span style="color:#e6db74">optional</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">stateOrProvinceName</span>     <span style="color:#f92672">=</span> <span style="color:#e6db74">optional</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">organizationName</span>        <span style="color:#f92672">=</span> <span style="color:#e6db74">optional</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">commonName</span>              <span style="color:#f92672">=</span> <span style="color:#e6db74">supplied</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ req ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_bits</span>        <span style="color:#f92672">=</span> <span style="color:#e6db74">4096</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">prompt</span>              <span style="color:#f92672">=</span> <span style="color:#e6db74">no</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">default_md</span>          <span style="color:#f92672">=</span> <span style="color:#e6db74">sha256</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">distinguished_name</span>  <span style="color:#f92672">=</span> <span style="color:#e6db74">dn</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ dn ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">C</span>  <span style="color:#f92672">=</span> <span style="color:#e6db74">SN</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ST</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">Senegal</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">L</span>  <span style="color:#f92672">=</span> <span style="color:#e6db74">Dakar</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">O</span>  <span style="color:#f92672">=</span> <span style="color:#e6db74">Cyber Lab</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">CN</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">Lab Intermediate CA</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ server_cert ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">basicConstraints</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">CA:FALSE</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">keyUsage</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">critical, digitalSignature, keyEncipherment</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">extendedKeyUsage</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">serverAuth</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">subjectKeyIdentifier</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">hash</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">crlDistributionPoints</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">URI:http://crl.cyber.lab/crl/intermediate.crl</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">authorityInfoAccess</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">OCSP;URI:http://crl.cyber.lab/ocsp/intermediate</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">subjectAltName</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">DNS:www.cyber.lab</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[ ocsp ]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">basicConstraints</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">CA:FALSE</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">keyUsage</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">critical, digitalSignature</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">extendedKeyUsage</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">OCSPSigning</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">subjectKeyIdentifier</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">hash</span>
+</span></span></code></pre></div><p>Nous allons maintenant générer la clé privée et le CSR de l&rsquo;Intermediate CA puis la transférer vers le RootCA :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Clé privée Pass PEM : +ptIxeoDsc+kVzer</span>
+</span></span><span style="display:flex;"><span>openssl genrsa -aes256  -out ~/pki/intermediate/private/intermediate.key <span style="color:#ae81ff">4096</span> 
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">400</span> ~/pki/intermediate/private/intermediate.key 
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Générer le CSR </span>
+</span></span><span style="display:flex;"><span>openssl req -config ~/pki/intermediate/intermediate.cnf -new -sha256 -key ~/pki/intermediate/private/intermediate.key -out ~/pki/intermediate/csr/intermediate.csr
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Copier le CSR vers le rootCA</span>
+</span></span><span style="display:flex;"><span>scp ~/pki/intermediate/csr/intermediate.csr  root@rootca1.cyber.lab:~/
+</span></span></code></pre></div><p>Maintenant depuis le Root CA nous allons créer et signer le certificat de l&rsquo;Intermediate et le lui renvoyer :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Création du certificat </span>
+</span></span><span style="display:flex;"><span>openssl ca -config ~/pki/root/root.cnf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -extensions v3_intermediate_ca <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -days <span style="color:#ae81ff">3650</span> -notext -md sha256 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -in ~/intermediate.csr <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -out ~/intermediate.crt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Envoie du certificat à l&#39;intermediate</span>
+</span></span><span style="display:flex;"><span>scp ~/intermediate.crt  root@subca1.cyber.lab:~/pki/intermediate/certs
+</span></span></code></pre></div><hr>
+<h3 id="phase-13--réémission-du-certificat-du-serveur-web">Phase 1.3 : Réémission du certificat du serveur WEB<a hidden class="anchor" aria-hidden="true" href="#phase-13--réémission-du-certificat-du-serveur-web">#</a></h3>
+<p>Précédemment nous avions généré la clé privée du serveur web dans <code>/etc/ssl/lab/private</code> et les CSR dans <code>/etc/ssl/lab/webserver.csr</code>. Maintenant nous allons transférer ce CSR sur le SubCA et émettre le certificat du serveur web :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>scp /etc/ssl/lab/webserver.csr root@subca1.cyber.lab:~/
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Sur le SubCA</span>
+</span></span><span style="display:flex;"><span>openssl ca -config ~/pki/intermediate/intermediate.cnf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -extensions server_cert <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -days <span style="color:#ae81ff">365</span> -notext -md sha256 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -in ~/webserver.csr <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -out ~/webserver.crt
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Création de la chaîne de confiance</span>
+</span></span><span style="display:flex;"><span>cat ~/pki/intermediate/certs/intermediate.crt webserver.crt &gt; ca-chain
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Transfert du certificat et de la chaîne de confiance sur le Serveur WEB</span>
+</span></span><span style="display:flex;"><span>scp webserver.crt root@www.cyber.lab:/etc/ssl/lab/certs/
+</span></span><span style="display:flex;"><span>scp ca-chain.crt root@www.cyber.lab:/etc/ssl/lab/certs/
+</span></span></code></pre></div><hr>
+<h2 id="phase-2--crl--ocsp">PHASE 2 : CRL &amp; OCSP<a hidden class="anchor" aria-hidden="true" href="#phase-2--crl--ocsp">#</a></h2>
+<p>Durant les précédentes configurations, nous avions émis les certificats avec leur <strong>CRL Distribution Points</strong> (CDP) et l&rsquo;endpoint du OCSP Responder, chaque certificat est émis avec le CDP contenant le CRL de son signataire.
+Dans cette phase nous allons créer et configurer le serveur WEB à ce qu&rsquo;il héberge les CRL et l&rsquo;OCSP Responder, générer le CRL du SubCA  configurer le OCSP Responder et faire un test de révocation.</p>
 <hr>
-<h4 id="web-server-configuration"><strong>Web Server Configuration</strong><a hidden class="anchor" aria-hidden="true" href="#web-server-configuration">#</a></h4>
-<p>The CRLs will be hosted under the <code>crl.cyber.lab</code> domain name, so we will register this name on the DNS server:</p>
-<p>We will now create a VirtualHost that will host the CRL and OCSP site:</p>
-<pre tabindex="0"><code># On the WEB Server
-mkdir -p /var/www/crl/crl
-mkdir -p /var/www/crl/ocsp/root
-mkdir -p /var/www/crl/ocsp/intermediate
-
-# Create the VirtualHost
-nano /etc/apache2/sites-available/crl.conf
-</code></pre><pre tabindex="0"><code>&lt;VirtualHost *:80&gt;
+<h4 id="configuration-du-serveur-web"><strong>Configuration du serveur web</strong><a hidden class="anchor" aria-hidden="true" href="#configuration-du-serveur-web">#</a></h4>
+<p>Les CRLs seront hébergées sur le nom de domaine <code>crl.cyber.lab</code>, enregistrons donc ce nom sur le serveur DNS :</p>
+<p><img alt="Configuration DNS" loading="lazy" src="/images/Pasted%20image%2020260312101209.png"></p>
+<p>Maintenant nous allons créer un VirtualHost qui va héberger le site des CRLs et l&rsquo;OSCP :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Sur le serveur WEB</span>
+</span></span><span style="display:flex;"><span>mkdir -p /var/www/crl/crl
+</span></span><span style="display:flex;"><span>mkdir -p /var/www/crl/ocsp/root
+</span></span><span style="display:flex;"><span>mkdir -p /var/www/crl/ocsp/intermediate
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Création du VirtualHost</span>
+</span></span><span style="display:flex;"><span>nano /etc/apache2/sites-available/crl.conf
+</span></span></code></pre></div><pre tabindex="0"><code class="language-cnf" data-lang="cnf">&lt;VirtualHost *:80&gt;
     ServerName crl.cyber.lab
     DocumentRoot /var/www/crl
 
@@ -464,83 +510,85 @@ nano /etc/apache2/sites-available/crl.conf
     &lt;/Directory&gt;
     
 &lt;/VirtualHost&gt;
-</code></pre><pre tabindex="0"><code># Enable the Site
-a2ensite crl.conf
-systemctl reload apache2
-</code></pre><h4 id="generating-the-crl-on-the-subca">Generating the CRL on the SubCA<a hidden class="anchor" aria-hidden="true" href="#generating-the-crl-on-the-subca">#</a></h4>
-<pre tabindex="0"><code>openssl ca -config ~/pki/intermediate/intermediate.cnf \
-  -gencrl \
-  -out ~/pki/intermediate/crl/intermediate.crl
-  
-# Then read this CRL with 
-openssl crl -in ~/pki/intermediate/crl/intermediate.crl -text
-</code></pre><p>The CRL is generated and signed with the SubCA&rsquo;s key to prove its validity. No certificate has been revoked yet, as we can see below 👇</p>
+</code></pre><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Activation du Site</span>
+</span></span><span style="display:flex;"><span>a2ensite crl.conf
+</span></span><span style="display:flex;"><span>systemctl reload apache2
+</span></span></code></pre></div><p><img alt="Pasted image 20260312102625" loading="lazy" src="/images/Pasted%20image%2020260312102625.png"></p>
+<h4 id="génération-du-crl-sur-le-subca">Génération du CRL sur le SubCA<a hidden class="anchor" aria-hidden="true" href="#génération-du-crl-sur-le-subca">#</a></h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>openssl ca -config ~/pki/intermediate/intermediate.cnf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -gencrl <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -out ~/pki/intermediate/crl/intermediate.crl
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Puis lisons cette crl avec </span>
+</span></span><span style="display:flex;"><span>openssl crl -in ~/pki/intermediate/crl/intermediate.crl -text
+</span></span></code></pre></div><p>La CRL est générée et signée avec la clé du SubCA pour prouver sa validité. Aucun certificat n&rsquo;est encore révoqué comme nous pouvons le voir 👇</p>
+<p><img alt="Vérification CRL" loading="lazy" src="/images/Pasted%20image%2020260312102146.png"></p>
 <hr>
-<h4 id="configuring-the-ocsp-responder">Configuring the OCSP Responder<a hidden class="anchor" aria-hidden="true" href="#configuring-the-ocsp-responder">#</a></h4>
-<p>The OCSP Responder is responsible for real-time verification of a certificate&rsquo;s status. It signs its responses to prevent a Man-In-The-Middle attack.</p>
-<p>When the client accesses the web site, it verifies the validity of the entire trust chain, starting with the Intermediate CA and then the WEB server certificate.</p>
-<p>We will configure two OCSP Responders: one hosted on the RootCA, responsible for responding to SubCA verification requests, and another hosted on the SubCA for the Server certificate.</p>
+<h4 id="configuration-du-ocsp-responder">Configuration du OCSP Responder<a hidden class="anchor" aria-hidden="true" href="#configuration-du-ocsp-responder">#</a></h4>
+<p>L&rsquo;OCSP Responder a pour rôle d&rsquo;assurer la vérification en temps réel du statut d&rsquo;un certificat. Ce dernier signe ses réponses pour empêcher une attaque de Man In The Middle.</p>
+<p>Lorsque le client part sur le site web, il vérifie la validité de toute la chaîne de confiance en commençant par l&rsquo;Intermediate et ensuite le certificat du serveur WEB.</p>
+<p>Nous allons configurer deux OCSP Responders, un hébergé sur le RootCA chargé de répondre à la vérification du SubCA et un autre hébergé sur le SubCA pour le certificat Serveur.</p>
 <blockquote>
-<p>NB: In production, OCSP Responders are delegated to a dedicated server</p>
+<p>NB : En production, les OCSP Responder sont délégués à un serveur dédié</p>
 </blockquote>
-<p><strong>OCSP Responder on SubCA</strong></p>
-<pre tabindex="0"><code># Private key
-openssl genrsa -out ~/pki/intermediate/private/ocsp.key 4096 
-chmod 400 ~/pki/intermediate/private/ocsp.key
-
-# CSR
-openssl req -new \ -key ~/pki/intermediate/private/ocsp.key \ -out ~/pki/intermediate/csr/ocsp.csr \ -subj &#34;/C=SN/ST=Senegal/O=Cyber Lab/CN=OCSP Responder&#34;
-
-# Certificate issuance
-openssl ca -config ~/pki/intermediate/intermediate.cnf \
-  -extensions ocsp \
-  -days 365 -notext -md sha256 \
-  -in ~/pki/intermediate/csr/ocsp.csr \
-  -out ~/pki/intermediate/certs/ocsp.crt
-</code></pre><p><strong>OCSP Responder on Root CA</strong></p>
-<pre tabindex="0"><code># Private key
-openssl genrsa -out ~/pki/root/private/ocsp.key 4096 
-chmod 400 ~/pki/root/private/ocsp.key
-
-# CSR
-openssl req -new  -key ~/pki/root/private/ocsp.key -out ~/pki/root/csr/ocsp.csr  -subj &#34;/C=SN/ST=Senegal/O=Cyber Lab/CN=OCSP Responder RootCA&#34;
-
-# Certificate issuance
-openssl ca -config ~/pki/root/root.cnf \
-  -extensions ocsp \
-  -days 365 -notext -md sha256 \
-  -in ~/pki/root/csr/ocsp.csr \
-  -out ~/pki/root/certs/ocsp.crt
-</code></pre><p>The OCSP Responder is a service that will run continuously through a listening port. However, we specified the endpoint on the WEB server. The question is: how can the client&rsquo;s request, which will be sent to the web server, reach the SubCA?</p>
-<p>For this, we will use a <strong>Reverse Proxy</strong> that will redirect the request to the SubCA and Root CA while keeping them isolated.</p>
-<p>Let&rsquo;s first start the OCSP Responders:</p>
-<pre tabindex="0"><code># On the RootCA
-openssl ocsp \
-  -port 2560 \
-  -text \
-  -index ~/pki/root/index.txt \
-  -CA ~/pki/root/certs/root.crt \
-  -rkey ~/pki/root/private/ocsp.key \
-  -rsigner ~/pki/root/certs/ocsp.crt \
-  -out ~/ocsp.log &amp;
-
-# On the SubCA
-openssl ocsp \
-  -port 2560 \
-  -text \
-  -index ~/pki/intermediate/index.txt \
-  -CA ~/pki/intermediate/certs/intermediate.crt \
-  -rkey ~/pki/intermediate/private/ocsp.key \
-  -rsigner ~/pki/intermediate/certs/ocsp.crt \
-  -out ~/ocsp.log &amp;
-</code></pre><p>Next, let&rsquo;s configure the Reverse Proxy on the Web Server:</p>
-<pre tabindex="0"><code># Enable the required modules
-a2enmod proxy proxy_http
-systemctl restart apache2
-
-# Modify crl.cnf
-nano /etc/apache2/sites-available/crl.conf
-</code></pre><pre tabindex="0"><code>&lt;VirtualHost *:80&gt;
+<p><strong>OSCP Responder sur SubCA</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Clé privée</span>
+</span></span><span style="display:flex;"><span>openssl genrsa -out ~/pki/intermediate/private/ocsp.key <span style="color:#ae81ff">4096</span> 
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">400</span> ~/pki/intermediate/private/ocsp.key
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># CSR</span>
+</span></span><span style="display:flex;"><span>openssl req -new <span style="color:#ae81ff">\ </span>-key ~/pki/intermediate/private/ocsp.key <span style="color:#ae81ff">\ </span>-out ~/pki/intermediate/csr/ocsp.csr <span style="color:#ae81ff">\ </span>-subj <span style="color:#e6db74">&#34;/C=SN/ST=Senegal/O=Cyber Lab/CN=OCSP Responder&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Emission du certificat</span>
+</span></span><span style="display:flex;"><span>openssl ca -config ~/pki/intermediate/intermediate.cnf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -extensions ocsp <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -days <span style="color:#ae81ff">365</span> -notext -md sha256 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -in ~/pki/intermediate/csr/ocsp.csr <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -out ~/pki/intermediate/certs/ocsp.crt
+</span></span></code></pre></div><p><strong>OCSP Responder sur Root CA</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Clé privée</span>
+</span></span><span style="display:flex;"><span>openssl genrsa -out ~/pki/root/private/ocsp.key <span style="color:#ae81ff">4096</span> 
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">400</span> ~/pki/root/private/ocsp.key
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># CSR</span>
+</span></span><span style="display:flex;"><span>openssl req -new  -key ~/pki/root/private/ocsp.key -out ~/pki/root/csr/ocsp.csr  -subj <span style="color:#e6db74">&#34;/C=SN/ST=Senegal/O=Cyber Lab/CN=OCSP Responder RootCA&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Emission du certificat</span>
+</span></span><span style="display:flex;"><span>openssl ca -config ~/pki/root/root.cnf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -extensions ocsp <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -days <span style="color:#ae81ff">365</span> -notext -md sha256 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -in ~/pki/root/csr/ocsp.csr <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -out ~/pki/root/certs/ocsp.crt
+</span></span></code></pre></div><p>L&rsquo;OCSP responder est un service qui tournera en permanence à travers un port d&rsquo;écoute. Cependant nous avons spécifié l&rsquo;endpoint sur le serveur WEB, la question qui se pose c&rsquo;est comment la requête du client qui se fera en direction du serveur web pourra atteindre le SubCA ?</p>
+<p>Pour cela nous allons utiliser un <strong>Reverse Proxy</strong>  qui redirigera la requête vers le SubCA et le Root CA les gardant isolés.</p>
+<p>Lançons tout d&rsquo;abord les OCSP Responder :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Sur le RootCA</span>
+</span></span><span style="display:flex;"><span>openssl ocsp <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -port <span style="color:#ae81ff">2560</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -text <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -index ~/pki/root/index.txt <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -CA ~/pki/root/certs/root.crt <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -rkey ~/pki/root/private/ocsp.key <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -rsigner ~/pki/root/certs/ocsp.crt <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -out ~/ocsp.log &amp;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Sur le SubCA</span>
+</span></span><span style="display:flex;"><span>openssl ocsp <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -port <span style="color:#ae81ff">2560</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -text <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -index ~/pki/intermediate/index.txt <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -CA ~/pki/intermediate/certs/intermediate.crt <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -rkey ~/pki/intermediate/private/ocsp.key <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -rsigner ~/pki/intermediate/certs/ocsp.crt <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -out ~/ocsp.log &amp;
+</span></span></code></pre></div><p>Ensuite configurons le Reverse Proxy sur le Web Server :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># Activation des modules nécessaires</span>
+</span></span><span style="display:flex;"><span>a2enmod proxy proxy_http
+</span></span><span style="display:flex;"><span>systemctl restart apache2
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Modification de crl.cnf</span>
+</span></span><span style="display:flex;"><span>nano /etc/apache2/sites-available/crl.conf
+</span></span></code></pre></div><pre tabindex="0"><code class="language-cnf" data-lang="cnf">&lt;VirtualHost *:80&gt;
     ServerName crl.cyber.lab
     DocumentRoot /var/www/crl
 
@@ -557,34 +605,37 @@ nano /etc/apache2/sites-available/crl.conf
     ProxyPass /ocsp/intermediate http://subca1.cyber.lab:2560
     ProxyPassReverse /ocsp/intermediate http://subca1.cyber.lab:2560
 &lt;/VirtualHost&gt;
-</code></pre><p>When a request is sent to <code>/ocsp/intermediate</code>, it will be redirected to <code>http://subca1.cyber.lab:2560</code>. Then, when the SubCA responds, the Proxy will replace the URL contained in the Header with its own, <code>crl.cyber.lab</code>. The same principle applies to a request sent to the <code>/ocsp/root</code> endpoint. Let&rsquo;s restart the <code>apache2</code> service.</p>
+</code></pre><p>Quand une requête se fera en direction de <code>/ocsp/intermediate</code> elle sera rediriger vers <code>http://subca1.cyber.lab:2560</code>,  ensuite quand le SubCA va répondre, le Proxy remplacera l&rsquo;URL contenu dans le Header par le sien <code>crl.cyber.lab</code>. Le même principe s&rsquo;applique à une requête sur l&rsquo;endpoint <code>/ocsp/root</code>. Redémarrons le service <code>apache2</code>.</p>
 <hr>
-<p>Let&rsquo;s test the OCSP Responder from the RootCA:</p>
-<pre tabindex="0"><code>openssl ocsp   -issuer ~/intermediate.crt   -cert ~/webserver.crt   -url http://crl.cyber.lab/ocsp/intermediate -CAfile ~/pki/root/certs/root.crt
-
-openssl ocsp   -issuer ~/pki/root/certs/root.crt   -cert ~/intermediate.crt   -url http://crl.cyber.lab/ocsp/root   -CAfile ~/pki/root/certs/root.crt
-</code></pre><hr>
-<h4 id="revocation-test"><strong>Revocation Test</strong><a hidden class="anchor" aria-hidden="true" href="#revocation-test">#</a></h4>
-<p>We will now revoke the WEB server certificate from the SubCA and regenerate the CRL:</p>
-<pre tabindex="0"><code>openssl ca -config ~/pki/intermediate/intermediate.cnf -revoke ~/pki/intermediate/newcerts/01.pem
-
-# Generate the CRL
-openssl ca -config ~/pki/intermediate/intermediate.cnf \
-  -gencrl \
-  -out ~/pki/intermediate/crl/intermediate.crl
-
-# Copy the CRL to the WEB Server
-scp ~/pki/intermediate/crl/intermediate.crl root@www.cyber.lab:/var/www/crl/crl
-</code></pre><p>By running the OCSP request again from the RootCA, we get a response stating that the certificate has been revoked:</p>
-<p>On the client&rsquo;s browser, the revocation is not detected. Why?
-To understand the reason, let&rsquo;s first define the difference between a <strong>public PKI</strong> and a <strong>private PKI</strong>.</p>
+<p>Testons le OCSP Responder depuis le RootCA :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>openssl ocsp   -issuer ~/intermediate.crt   -cert ~/webserver.crt   -url http://crl.cyber.lab/ocsp/intermediate -CAfile ~/pki/root/certs/root.crt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>openssl ocsp   -issuer ~/pki/root/certs/root.crt   -cert ~/intermediate.crt   -url http://crl.cyber.lab/ocsp/root   -CAfile ~/pki/root/certs/root.crt
+</span></span></code></pre></div><p><img alt="Test OCSP Responder SubCA" loading="lazy" src="/images/Pasted%20image%2020260315095846.png"></p>
+<p><img alt="Test OCSP Responder Root CA" loading="lazy" src="/images/Pasted%20image%2020260315095804.png"></p>
 <hr>
-<h4 id="public-pki--private-pki">Public PKI &amp; Private PKI<a hidden class="anchor" aria-hidden="true" href="#public-pki--private-pki">#</a></h4>
-<p>A <strong>public PKI</strong> has a <strong>globally known</strong> CA such as <strong>DigiCert</strong> or <strong>Let&rsquo;s Encrypt</strong>, which is included in Trust Stores (Google, Mozilla, etc.). The Root CA is pre-installed in the operating system and in the browser.</p>
-<p>A <strong>private PKI</strong>, on the other hand, is one with a <strong>CA</strong> generated by an organization for its own activities. The Root CA is not included in Trust Stores.</p>
-<p>In browsers, primarily in <strong>Google Chrome</strong>, there is a database of CRLs collected by Google and distributed with each Google Chrome update. This database is called a <strong>CRLSet</strong>. Revocation is therefore checked locally by the browser without making network requests.</p>
+<h4 id="test-de-révocation"><strong>Test de révocation</strong><a hidden class="anchor" aria-hidden="true" href="#test-de-révocation">#</a></h4>
+<p>Nous allons maintenant révoquer le certificat du serveur WEB depuis le SubCA et regénérer le CRL :</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>openssl ca -config ~/pki/intermediate/intermediate.cnf -revoke ~/pki/intermediate/newcerts/01.pem
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Génération du CRL</span>
+</span></span><span style="display:flex;"><span>openssl ca -config ~/pki/intermediate/intermediate.cnf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -gencrl <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -out ~/pki/intermediate/crl/intermediate.crl
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Copie du CRL sur le Serveur WEB</span>
+</span></span><span style="display:flex;"><span>scp ~/pki/intermediate/crl/intermediate.crl root@www.cyber.lab:/var/www/crl/crl
+</span></span></code></pre></div><p>En refaisant la requête OCSP depuis le RootCA, nous obtenons une réponse disant que le Certificat a été révoqué :</p>
+<p><img alt="Test de Révocation" loading="lazy" src="/images/Pasted%20image%2020260312111709.png"></p>
+<p>Sur le navigateur du client, la révocation n&rsquo;est pas détecté. Pourquoi ?
+Pour en comprendre la raison, définissons d&rsquo;abord la différence entre une <strong>PKI publique</strong> et une <strong>PKI privée</strong>.</p>
+<hr>
+<h4 id="pki-publique--pki-privée">PKI publique &amp; PKI privée<a hidden class="anchor" aria-hidden="true" href="#pki-publique--pki-privée">#</a></h4>
+<p>Une <strong>PKI publique</strong> dispose d&rsquo;une CA <strong>mondialement connu</strong> comme <strong>DigiCert</strong> ou <strong>Let&rsquo;s Encrypt</strong> et incluse dans les Trusts Store (Google, Mozilla, etc). Le Root CA est pré-installé sur l&rsquo;OS et dans le navigateur.</p>
+<p>Une <strong>PKI privée</strong>, quant à elle, est celle disposant d&rsquo;une <strong>CA</strong> généré par une organisation pour ses activités propres. Le Root CA ici n&rsquo;est pas inclus dans les Trusts Store.</p>
+<p>Dans les navigateurs, principalement dans <strong>Google Chrome</strong>, il est installé une base de données de CRLs collectées par Google distribuées à chaque mise à jour de Google Chrome. On appelle cette base de données un <strong>CRLSet</strong>. La révocation est donc vérifiée en local par le navigateur sans faire des requêtes sur le réseau.</p>
 <blockquote>
-<p>This is why the browser on our client did not detect the revocation.</p>
+<p>C&rsquo;est pourquoi le navigateur de notre client n&rsquo;a pas détecté la révocation.</p>
 </blockquote>
 
 
@@ -598,6 +649,19 @@ To understand the reason, let&rsquo;s first define the difference between a <str
       <li><a href="http://localhost:1313/tags/ocsp/">OCSP</a></li>
       <li><a href="http://localhost:1313/tags/lab/">Lab</a></li>
     </ul>
+<nav class="paginav">
+  <a class="prev" href="http://localhost:1313/posts/lab3-pki-signature/">
+    <span class="title">« Précédent</span>
+    <br>
+    <span>Implémenter une PKI avec SoftHSM2 et PAdES : Sécuriser la délivrance des diplômes universitaires avec PyHanko</span>
+  </a>
+  <a class="next" href="http://localhost:1313/posts/declaration-cotonou/">
+    <span class="title">Suivant »</span>
+    <br>
+    <span>La Déclaration de Cotonou a oublié quelque chose...</span>
+  </a>
+</nav>
+
   </footer>
 </article>
     </main>

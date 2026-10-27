@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<html lang="fr" dir="auto" data-theme="auto">
 
 <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -19,8 +19,8 @@
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="http://localhost:1313/posts/index.xml" title="rss">
-<link rel="alternate" hreflang="fr" href="http://localhost:1313/fr/posts/">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/">
+<link rel="alternate" hreflang="fr" href="http://localhost:1313/posts/">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/en/posts/">
 <noscript>
     <style>
         #theme-toggle,
@@ -139,26 +139,26 @@
                 </button>
                     <ul class="lang-switch"><li>|</li>
                         <li>
-                            <a href="http://localhost:1313/fr/" title="FR"
-                                aria-label="FR">Fr</a>
+                            <a href="http://localhost:1313/en/" title="EN"
+                                aria-label="EN">En</a>
                         </li>
                     </ul>
             </div>
         </div>
         <ul id="menu">
             <li>
-                <a href="http://localhost:1313/about/" title="About">
-                    <span>About</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/posts/" title="Posts">
-                    <span class="active">Posts</span>
+                <a href="http://localhost:1313/posts/" title="Articles">
+                    <span class="active">Articles</span>
                 </a>
             </li>
             <li>
                 <a href="http://localhost:1313/tags/" title="Tags">
                     <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="À propos">
+                    <span>À propos</span>
                 </a>
             </li>
         </ul>
@@ -173,134 +173,148 @@
 
 <article class="post-entry"> 
 <figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/nexgen-lab3-part3.en.png" alt="">
+        <img loading="lazy" src="http://localhost:1313/images/techsahel.cover.fr.png" alt="">
 </figure>
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Active Directory Hardening: Identity, Credential &amp; Authentication Protection (Part 3)
+    <h2 class="entry-hint-parent">AWS Infrastructure as Code : Déployer TechSahel avec Terraform
     </h2>
   </header>
   <div class="entry-content">
-    <p>A practical implementation of Active Directory hardening from an IAM perspective, covering administrative tiering, gMSA migration, Windows LAPS, and authentication policy hardening.</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-09-01 00:00:00 +0000 UTC'>September 1, 2026</span></footer>
-  <a class="entry-link" aria-label="post link to Active Directory Hardening: Identity, Credential & Authentication Protection (Part 3)" href="http://localhost:1313/posts/nexgen-lab3-part3/"></a>
-</article>
-
-<article class="post-entry"> 
-<figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/nexgen-lab3-part2.en.png" alt="">
-</figure>
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hardening Active Directory: Enterprise Access Model &amp; Administrative Tiering (Part 2)
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Implementing Microsoft’s Enterprise Access Model in Active Directory through OU restructuring, administrative privilege delegation, and Deny Logon GPO enforcement.</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-08-24 23:24:00 +0000 UTC'>August 24, 2026</span></footer>
-  <a class="entry-link" aria-label="post link to Hardening Active Directory: Enterprise Access Model & Administrative Tiering (Part 2)" href="http://localhost:1313/posts/nexgen-lab3-part2/"></a>
-</article>
-
-<article class="post-entry"> 
-<figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/lab3-part1.en.png" alt="Article Cover">
-</figure>
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Lab 3/5 (Part 1): The Emergency Active Directory Audit
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Scenario: The Illusion of Centralized Identity At NexGen Solution, our previous milestones established a sovereign Single Sign-On baseline (Lab 1: Keycloak, FreeIPA, Gitea, Grafana) and deployed JIT access control over Nextcloud (Lab 2). Centralizing authentication gave us confidence—until a routine security event shattered our assumptions.
-A minor Wazuh SIEM alert flagged abnormal behavior on a background service account (svc-nexgen-webapp). The investigation revealed a critical architectural flaw: Keycloak was faithfully federating identities that were compromised at the source.
+    <p>1. Introduction — Du workload applicatif au cloud TechSahel est une PME sénégalaise fictive spécialisée dans la vente de solutions informatiques. Pour présenter son catalogue de produits et permettre à ses clients de demander des devis, l’entreprise dispose d’une application web qu’elle souhaite rendre accessible depuis Internet.
+L’objectif de ce projet est de déployer cette application sur AWS en construisant une infrastructure capable d’héberger le workload, de gérer ses dépendances et de contrôler les communications entre ses différents composants.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-08-21 00:00:00 +0000 UTC'>August 21, 2026</span></footer>
-  <a class="entry-link" aria-label="post link to Lab 3/5 (Part 1): The Emergency Active Directory Audit" href="http://localhost:1313/posts/nexgen-lab3-part1/"></a>
+  <footer class="entry-footer"><span title='2026-10-27 00:00:00 +0000 UTC'>27 octobre 2026</span></footer>
+  <a class="entry-link" aria-label="post link to AWS Infrastructure as Code : Déployer TechSahel avec Terraform" href="http://localhost:1313/posts/techsahel/"></a>
 </article>
 
 <article class="post-entry"> 
 <figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/nexgen-2-topo.png" alt="Nextcloud interface showing team folders partitioned by group">
+        <img loading="lazy" src="http://localhost:1313/images/nexgen-lab3-part3.fr.png" alt="">
 </figure>
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Securing File Sharing: Implementing RBAC and JIT Provisioning with Keycloak and Nextcloud
+    <h2 class="entry-hint-parent">Sécurisation d&#39;Active Directory : Protection des identités, des identifiants et de l&#39;authentification (Partie 3)
     </h2>
   </header>
   <div class="entry-content">
-    <p>Hands-on guide to setting up RBAC and Just-In-Time (JIT) Provisioning between Keycloak and Nextcloud to secure company data.</p>
+    <p>Mise en œuvre pratique du durcissement d’Active Directory sous l’angle IAM, avec la migration vers les gMSA, Windows LAPS et le durcissement des politiques d’authentification.</p>
   </div>
-  <footer class="entry-footer"><span title='2026-06-05 00:00:00 +0000 UTC'>June 5, 2026</span></footer>
-  <a class="entry-link" aria-label="post link to Securing File Sharing: Implementing RBAC and JIT Provisioning with Keycloak and Nextcloud" href="http://localhost:1313/posts/nexgen-lab-2/"></a>
+  <footer class="entry-footer"><span title='2026-09-01 00:00:00 +0000 UTC'>1 septembre 2026</span></footer>
+  <a class="entry-link" aria-label="post link to Sécurisation d&#39;Active Directory : Protection des identités, des identifiants et de l&#39;authentification (Partie 3)" href="http://localhost:1313/posts/nexgen-lab3-part3/"></a>
 </article>
 
 <article class="post-entry"> 
 <figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/nexgen-1-topo.png" alt="Digital signature of diplomas">
+        <img loading="lazy" src="http://localhost:1313/images/nexgen-lab3-part2.fr.png" alt="">
 </figure>
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Federating Enterprise Identity: Deploying a Sovereign SSO Architecture with FreeIPA and Keycloak
+    <h2 class="entry-hint-parent">Sécurisation d&#39;Active Directory : Enterprise Access Model &amp; Segmentation Administrative (Partie 2)
     </h2>
   </header>
   <div class="entry-content">
-    <p>Context &amp; Objectives NexGen Solution is a modern, fast-growing company facing a number of critical problems:
-Weak password management Scattered identities Dormant accounts that still have access These issues put the company in a delicate position that can lead to serious consequences. For example, if an employee resigns to join a competitor but their access remains active, this can result in a data leak, damaging NexGen’s reputation.
-What NexGen needs is a centralized identity and access management infrastructure. Technically, this means putting in place:
+    <p>Mise en œuvre du modèle d’accès d’entreprise de Microsoft dans Active Directory via la restructuration des OU, la délégation des privilèges administratifs et l’application des GPO de refus d’ouverture de session.</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-08-24 23:24:00 +0000 UTC'>24 août 2026</span></footer>
+  <a class="entry-link" aria-label="post link to Sécurisation d&#39;Active Directory : Enterprise Access Model & Segmentation Administrative (Partie 2)" href="http://localhost:1313/posts/nexgen-lab3-part2/"></a>
+</article>
+
+<article class="post-entry"> 
+<figure class="entry-cover">
+        <img loading="lazy" src="http://localhost:1313/images/lab3-part1.fr.png" alt="Article Cover">
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Lab 3/5 (Partie 1) : L&#39;Audit d&#39;Urgence Active Directory
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Contexte NexGen Solution Après le déploiement du SSO souverain avec FreeIPA et Keycloak (Lab 1), puis du RBAC et du provisioning JIT sur Nextcloud (Lab 2), NexGen Solution pensait avoir refermé son problème d’identités éparpillées. La fédération fonctionnait, les accès aux applications étaient centralisés, les revues semblaient sous contrôle.
+Puis un audit de routine — motivé par une alerte mineure de Wazuh sur un compte de service au comportement inhabituel — a révélé quelque chose que personne n’avait anticipé : le SSO fédérait fidèlement des identités qui n’avaient jamais été nettoyées à la source. Le domaine Active Directory interne de NexGen, utilisé pour les postes de travail et serveurs applicatifs du siège, n’avait jamais été intégré au périmètre des deux premiers labs. Des comptes admin sans justification connue, d’anciens employés toujours activés, une politique de mot de passe unique appliquée aussi bien aux comptables qu’aux administrateurs du domaine — tout ce que la fédération était censée corriger existait encore, intact, un cran plus bas.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-05-28 00:00:00 +0000 UTC'>May 28, 2026</span></footer>
-  <a class="entry-link" aria-label="post link to Federating Enterprise Identity: Deploying a Sovereign SSO Architecture with FreeIPA and Keycloak" href="http://localhost:1313/posts/nexgen-lab-1/"></a>
+  <footer class="entry-footer"><span title='2026-08-21 00:00:00 +0000 UTC'>21 août 2026</span></footer>
+  <a class="entry-link" aria-label="post link to Lab 3/5 (Partie 1) : L&#39;Audit d&#39;Urgence Active Directory" href="http://localhost:1313/posts/nexgen-lab3-part1/"></a>
 </article>
 
 <article class="post-entry"> 
 <figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/lab3-cover.jpg" alt="Digital signature of university diplomas">
+        <img loading="lazy" src="http://localhost:1313/images/nexgen-2-topo.png" alt="Interface Nextcloud montrant les dossiers d&#39;équipe cloisonnés par groupe">
 </figure>
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Implementing a PKI with SoftHSM2 and PAdES: Securing the Issuance of University Diplomas with PyHanko
+    <h2 class="entry-hint-parent">Sécuriser le Partage de Fichiers : Implémentation du RBAC et du Provisioning JIT avec Keycloak et Nextcloud
     </h2>
   </header>
   <div class="entry-content">
-    <p>Context &amp; Objectives In the university sector and on the African job market, widespread diploma forgery is a major concern. This is largely due to the lack of reliable infrastructure capable of verifying the validity of diplomas issued by African universities and schools.
-With PKI, such a verification infrastructure can be implemented using digital signatures.
-How can a digital signature prevent diploma forgery? How can we determine whether a digitally signed diploma is valid?
-...</p>
+    <p>Guide pratique sur la mise en place du RBAC et du Provisioning Just-In-Time (JIT) entre Keycloak et Nextcloud pour sécuriser les données d’entreprise.</p>
   </div>
-  <footer class="entry-footer"><span title='2026-04-17 00:00:00 +0000 UTC'>April 17, 2026</span></footer>
-  <a class="entry-link" aria-label="post link to Implementing a PKI with SoftHSM2 and PAdES: Securing the Issuance of University Diplomas with PyHanko" href="http://localhost:1313/posts/lab3-pki-signature/"></a>
+  <footer class="entry-footer"><span title='2026-06-05 00:00:00 +0000 UTC'>5 juin 2026</span></footer>
+  <a class="entry-link" aria-label="post link to Sécuriser le Partage de Fichiers : Implémentation du RBAC et du Provisioning JIT avec Keycloak et Nextcloud" href="http://localhost:1313/posts/nexgen-lab-2/"></a>
 </article>
 
 <article class="post-entry"> 
 <figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/lab2-cover.png" alt="Lab 2 — CRL and OCSP">
+        <img loading="lazy" src="http://localhost:1313/images/nexgen-1-topo.png" alt="Signature numérique de diplômes">
 </figure>
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Lab 2 — CRL and OCSP: Implementing Revocation in a PKI with OpenSSL
+    <h2 class="entry-hint-parent">Fédérer l&#39;Identité d&#39;Entreprise : Déploiement d&#39;une Architecture SSO Souveraine avec FreeIPA et Keycloak
     </h2>
   </header>
   <div class="entry-content">
-    <p>Context &amp; Objectives In Lab 1, I configured a complete PKI architecture consisting of a Root CA, an Intermediate CA, and a WEB server using HTTPS. The trust chain was successfully validated from a Windows client.
-However, this infrastructure has a critical gap: the absence of a certificate revocation mechanism. In the current state of the Lab, if the WEB server’s private key is compromised before its expiration date, the client will continue to trust the certificate as long as it has not yet expired. This could lead to a Man-In-The-Middle attack. The risk concerns not only the WEB server’s private key, but also the private key of the Intermediate CA. Therefore, a revocation mechanism must be implemented to reduce the risk.
+    <p>Contexte &amp; Objectifs NexGen Solution est une entreprise moderne qui explose mais qui fait face à un certains nombres de porblèmes critiques : Une faible gestion des mots de passe L’éparpillement des identités Présence des comptes dormant avec des accès Ces problèmes la mettent dans une position délicate pouvant entraîner de graves conséquences. Par exemple un employé vient à démissionner pour la concurrence mais que ses accès demeurent, ce dernier peut causer une fuite de données, dégradant la réputation de Nex Gen.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-03-19 00:00:00 +0000 UTC'>March 19, 2026</span></footer>
-  <a class="entry-link" aria-label="post link to Lab 2 — CRL and OCSP: Implementing Revocation in a PKI with OpenSSL" href="http://localhost:1313/posts/lab2-crl-ocsp/"></a>
+  <footer class="entry-footer"><span title='2026-05-28 00:00:00 +0000 UTC'>28 mai 2026</span></footer>
+  <a class="entry-link" aria-label="post link to Fédérer l&#39;Identité d&#39;Entreprise : Déploiement d&#39;une Architecture SSO Souveraine avec FreeIPA et Keycloak" href="http://localhost:1313/posts/nexgen-lab-1/"></a>
 </article>
 
 <article class="post-entry"> 
 <figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/cotonu-en.png" alt="Building an African digital market without PKI is like building a city without law">
+        <img loading="lazy" src="http://localhost:1313/images/lab3-cover.jpg" alt="Signature numérique de diplômes">
 </figure>
   <header class="entry-header">
-    <h2 class="entry-hint-parent">The Cotonou Declaration Left Something Out...
+    <h2 class="entry-hint-parent">Implémenter une PKI avec SoftHSM2 et PAdES : Sécuriser la délivrance des diplômes universitaires avec PyHanko
     </h2>
   </header>
   <div class="entry-content">
-    <p>Authority Vs Anarchy A person claiming to be a police officer stops you while you are in your car and asks for your papers. How would you recognize them as a police officer? Why, even if they are one, would they have the authority to ask you for your papers? What legitimizes them?
-First of all, what would allow you to distinguish them as a police officer would be the unique attire worn by the police officers in your city. Being a police officer, they have been mandated by the State to verify papers; the State has given them the power to do so.
+    <p>Contexte &amp; Objectifs Dans le secteur universitaire et sur le marché de l’emploi en Afrique, l’on déplore une falsification massive des diplômes. Cela est dû à un manque d’infrastructure fiable pouvant servir à la vérification de la validité des diplômes délivrés par les Universités et Ecoles Africaines.
+Avec la PKI, cette infrastructure de vérification est réalisable en utilisant la signature numérique. Comment la signature numérique peut-elle empêcher la falsification des diplômes ? Comment reconnaître la validité d’un diplôme signé numériquement ?
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-03-17 00:00:00 +0000 UTC'>March 17, 2026</span></footer>
-  <a class="entry-link" aria-label="post link to The Cotonou Declaration Left Something Out..." href="http://localhost:1313/posts/declaration-cotonou/"></a>
+  <footer class="entry-footer"><span title='2026-04-17 00:00:00 +0000 UTC'>17 avril 2026</span></footer>
+  <a class="entry-link" aria-label="post link to Implémenter une PKI avec SoftHSM2 et PAdES : Sécuriser la délivrance des diplômes universitaires avec PyHanko" href="http://localhost:1313/posts/lab3-pki-signature/"></a>
+</article>
+
+<article class="post-entry"> 
+<figure class="entry-cover">
+        <img loading="lazy" src="http://localhost:1313/images/lab2-cover.png" alt="Lab 2 — CRL et OCSP">
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Lab 2 — CRL et OCSP : Implémenter la révocation dans une PKI avec OpenSSL
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Contexte &amp; Objectifs Dans le Lab 1, j’ai configuré une architecture PKI complète comportant une Root CA, un Intermediate CA et un Seveur WEB utilisant du HTTPS. La chaîne de confiance a été validée avec succès depuis un client Windows.
+Cependant cette infrastructure présente une lacune critique : absence d’un mécanisme de révocation de certificat. Dans l’état actuel du Lab, si la clé privée du serveur WEB vient à être compromise avant la date d’expiration, le client fera toujours confiance au certificat si celui-ci n’a pas encore atteint sa date d’expiration. Cela conduira à une attaque de Man In The Middle. Non seulement le risque se présente du côté de la clé privée du serveur WEB, mais aussi du côté de celle de l’Intermediate CA. De ce fait un mécanisme de révocation doit être implémenté pour réduire le risque.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-03-19 00:00:00 +0000 UTC'>19 mars 2026</span></footer>
+  <a class="entry-link" aria-label="post link to Lab 2 — CRL et OCSP : Implémenter la révocation dans une PKI avec OpenSSL" href="http://localhost:1313/posts/lab2-crl-ocsp/"></a>
+</article>
+
+<article class="post-entry"> 
+<figure class="entry-cover">
+        <img loading="lazy" src="http://localhost:1313/images/declaration-cotonou.png" alt="Construire un marché numérique africain sans PKI c&#39;est construire une ville sans loi">
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">La Déclaration de Cotonou a oublié quelque chose...
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Autorité Vs Anarchie Une personne prétendant être policier vous arrête alors que vous êtes dans votre voiture et vous demande vos papiers. Comment la reconnaîtriez-vous comme étant policière ? Pourquoi, même s’il en est un, disposerait-il de l’autorité de vous demander vos papiers ? Qu’est-ce qui la légitime ?
+Tout d’abord, ce qui vous permettrait de le distinguer comme étant policier serait l’accoutrement unique qu’ont les policiers de votre ville. Étant policier, il a été mandaté par l’État pour procéder à la vérification des papiers ; l’État lui en a donné le pouvoir.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-03-17 00:00:00 +0000 UTC'>17 mars 2026</span></footer>
+  <a class="entry-link" aria-label="post link to La Déclaration de Cotonou a oublié quelque chose..." href="http://localhost:1313/posts/declaration-cotonou/"></a>
 </article>
     </main>
     

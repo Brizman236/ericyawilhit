@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Cybersecurity on Eric Yawilhit</title>
+    <link>http://localhost:1313/en/tags/cybersecurity/</link>
+    <description>Recent content in Cybersecurity on Eric Yawilhit</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 01 Sep 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/en/tags/cybersecurity/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Active Directory Hardening: Identity, Credential &amp; Authentication Protection (Part 3)</title>
+      <link>http://localhost:1313/en/posts/nexgen-lab3-part3/</link>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/en/posts/nexgen-lab3-part3/</guid>
+      <description>A practical implementation of Active Directory hardening from an IAM perspective, covering administrative tiering, gMSA migration, Windows LAPS, and authentication policy hardening.</description>
+    </item>
+    <item>
+      <title>Hardening Active Directory: Enterprise Access Model &amp; Administrative Tiering (Part 2)</title>
+      <link>http://localhost:1313/en/posts/nexgen-lab3-part2/</link>
+      <pubDate>Mon, 24 Aug 2026 23:24:00 +0000</pubDate>
+      <guid>http://localhost:1313/en/posts/nexgen-lab3-part2/</guid>
+      <description>Implementing Microsoft&amp;rsquo;s Enterprise Access Model in Active Directory through OU restructuring, administrative privilege delegation, and Deny Logon GPO enforcement.</description>
+    </item>
+  </channel>
+</rss>

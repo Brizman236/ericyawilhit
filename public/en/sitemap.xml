@@ -1,549 +1,641 @@
+
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/tags/active-directory/</loc>
-    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/en/tags/amazon-rds/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/active-directory/"
+                href="http://localhost:1313/tags/amazon-rds/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://localhost:1313/tags/active-directory/"
+                href="http://localhost:1313/en/tags/amazon-rds/"
                 />
   </url><url>
-    <loc>http://localhost:1313/posts/nexgen-lab3-part3/</loc>
-    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/en/tags/amazon-s3/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/posts/nexgen-lab3-part3/"
+                href="http://localhost:1313/tags/amazon-s3/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://localhost:1313/posts/nexgen-lab3-part3/"
+                href="http://localhost:1313/en/tags/amazon-s3/"
                 />
   </url><url>
-    <loc>http://localhost:1313/tags/cybersecurity/</loc>
-    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/</loc>
-    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/en/tags/aws/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/"
+                href="http://localhost:1313/tags/aws/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
+                href="http://localhost:1313/en/tags/aws/"
+                />
+  </url><url>
+    <loc>http://localhost:1313/en/posts/techsahel/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="http://localhost:1313/posts/techsahel/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/posts/techsahel/"
+                />
+  </url><url>
+    <loc>http://localhost:1313/en/tags/cloud-engineering/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="http://localhost:1313/tags/cloud-engineering/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/cloud-engineering/"
+                />
+  </url><url>
+    <loc>http://localhost:1313/en/tags/ec2/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="http://localhost:1313/tags/ec2/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/ec2/"
+                />
+  </url><url>
+    <loc>http://localhost:1313/en/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
                 href="http://localhost:1313/"
                 />
-  </url><url>
-    <loc>http://localhost:1313/tags/gmsa/</loc>
-    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="http://localhost:1313/fr/tags/gmsa/"
-                />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://localhost:1313/tags/gmsa/"
+                href="http://localhost:1313/en/"
                 />
   </url><url>
-    <loc>http://localhost:1313/tags/iam/</loc>
-    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/en/tags/iam/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/iam/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/iam/"
                 />
-  </url><url>
-    <loc>http://localhost:1313/tags/kerberos/</loc>
-    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="http://localhost:1313/fr/tags/kerberos/"
-                />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://localhost:1313/tags/kerberos/"
+                href="http://localhost:1313/en/tags/iam/"
                 />
   </url><url>
-    <loc>http://localhost:1313/posts/</loc>
-    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/en/posts/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/posts/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/posts/"
                 />
-  </url><url>
-    <loc>http://localhost:1313/tags/</loc>
-    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="http://localhost:1313/fr/tags/"
-                />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
+                href="http://localhost:1313/en/posts/"
+                />
+  </url><url>
+    <loc>http://localhost:1313/en/tags/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
                 href="http://localhost:1313/tags/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/windows-laps/</loc>
+    <loc>http://localhost:1313/en/tags/terraform/</loc>
+    <lastmod>2026-10-27T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="http://localhost:1313/tags/terraform/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/terraform/"
+                />
+  </url><url>
+    <loc>http://localhost:1313/en/tags/active-directory/</loc>
     <lastmod>2026-09-01T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/windows-laps/"
+                href="http://localhost:1313/tags/active-directory/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
+                href="http://localhost:1313/en/tags/active-directory/"
+                />
+  </url><url>
+    <loc>http://localhost:1313/en/posts/nexgen-lab3-part3/</loc>
+    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="http://localhost:1313/posts/nexgen-lab3-part3/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/posts/nexgen-lab3-part3/"
+                />
+  </url><url>
+    <loc>http://localhost:1313/en/tags/cybersecurity/</loc>
+    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/en/tags/gmsa/</loc>
+    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="http://localhost:1313/tags/gmsa/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/gmsa/"
+                />
+  </url><url>
+    <loc>http://localhost:1313/en/tags/kerberos/</loc>
+    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="http://localhost:1313/tags/kerberos/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/kerberos/"
+                />
+  </url><url>
+    <loc>http://localhost:1313/en/tags/windows-laps/</loc>
+    <lastmod>2026-09-01T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
                 href="http://localhost:1313/tags/windows-laps/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/windows-laps/"
+                />
   </url><url>
-    <loc>http://localhost:1313/categories/</loc>
+    <loc>http://localhost:1313/en/categories/</loc>
     <lastmod>2026-08-24T23:24:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/categories/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/categories/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/categories/"
+                />
   </url><url>
-    <loc>http://localhost:1313/categories/cybersecurity/</loc>
+    <loc>http://localhost:1313/en/categories/cybersecurity/</loc>
     <lastmod>2026-08-24T23:24:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/gpo/</loc>
+    <loc>http://localhost:1313/en/tags/gpo/</loc>
     <lastmod>2026-08-24T23:24:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/gpo/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/gpo/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/gpo/"
+                />
   </url><url>
-    <loc>http://localhost:1313/posts/nexgen-lab3-part2/</loc>
+    <loc>http://localhost:1313/en/posts/nexgen-lab3-part2/</loc>
     <lastmod>2026-08-24T23:24:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/posts/nexgen-lab3-part2/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/posts/nexgen-lab3-part2/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/posts/nexgen-lab3-part2/"
+                />
   </url><url>
-    <loc>http://localhost:1313/categories/homelab/</loc>
+    <loc>http://localhost:1313/en/categories/homelab/</loc>
     <lastmod>2026-08-24T23:24:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/categories/homelab/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/categories/homelab/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/categories/homelab/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/windows-server/</loc>
+    <loc>http://localhost:1313/en/tags/windows-server/</loc>
     <lastmod>2026-08-24T23:24:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/windows-server/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/windows-server/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/windows-server/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/audit/</loc>
+    <loc>http://localhost:1313/en/tags/audit/</loc>
     <lastmod>2026-08-21T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/audit/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/audit/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/audit/"
+                />
   </url><url>
-    <loc>http://localhost:1313/posts/nexgen-lab3-part1/</loc>
+    <loc>http://localhost:1313/en/posts/nexgen-lab3-part1/</loc>
     <lastmod>2026-08-21T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/posts/nexgen-lab3-part1/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/posts/nexgen-lab3-part1/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/posts/nexgen-lab3-part1/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/security-engineering/</loc>
+    <loc>http://localhost:1313/en/tags/security-engineering/</loc>
     <lastmod>2026-08-21T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/security-engineering/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/security-engineering/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/security-engineering/"
+                />
   </url><url>
-    <loc>http://localhost:1313/categories/infrastructure/</loc>
+    <loc>http://localhost:1313/en/categories/infrastructure/</loc>
     <lastmod>2026-06-05T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/categories/infrastructure/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/categories/infrastructure/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/categories/infrastructure/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/just-in-time-provisioning/</loc>
+    <loc>http://localhost:1313/en/tags/just-in-time-provisioning/</loc>
     <lastmod>2026-06-05T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/just-in-time-provisioning/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/just-in-time-provisioning/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/just-in-time-provisioning/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/keycloak/</loc>
+    <loc>http://localhost:1313/en/tags/keycloak/</loc>
     <lastmod>2026-06-05T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/keycloak/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/keycloak/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/keycloak/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/nextcloud/</loc>
+    <loc>http://localhost:1313/en/tags/nextcloud/</loc>
     <lastmod>2026-06-05T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/nextcloud/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/nextcloud/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/nextcloud/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/openid-connect/</loc>
+    <loc>http://localhost:1313/en/tags/openid-connect/</loc>
     <lastmod>2026-06-05T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/openid-connect/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/openid-connect/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/openid-connect/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/rbac/</loc>
+    <loc>http://localhost:1313/en/tags/rbac/</loc>
     <lastmod>2026-06-05T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/rbac/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/rbac/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/rbac/"
+                />
   </url><url>
-    <loc>http://localhost:1313/posts/nexgen-lab-2/</loc>
+    <loc>http://localhost:1313/en/posts/nexgen-lab-2/</loc>
     <lastmod>2026-06-05T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/posts/nexgen-lab-2/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/posts/nexgen-lab-2/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/posts/nexgen-lab-2/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/social-login/</loc>
+    <loc>http://localhost:1313/en/tags/social-login/</loc>
     <lastmod>2026-06-05T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/social-login/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/social-login/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/social-login/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/devsecops/</loc>
+    <loc>http://localhost:1313/en/tags/devsecops/</loc>
     <lastmod>2026-05-28T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/devsecops/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/devsecops/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/devsecops/"
+                />
   </url><url>
-    <loc>http://localhost:1313/posts/nexgen-lab-1/</loc>
+    <loc>http://localhost:1313/en/posts/nexgen-lab-1/</loc>
     <lastmod>2026-05-28T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/posts/nexgen-lab-1/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/posts/nexgen-lab-1/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/posts/nexgen-lab-1/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/freeipa/</loc>
+    <loc>http://localhost:1313/en/tags/freeipa/</loc>
     <lastmod>2026-05-28T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/freeipa/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/freeipa/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/freeipa/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/hbac/</loc>
+    <loc>http://localhost:1313/en/tags/hbac/</loc>
     <lastmod>2026-05-28T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/hbac/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/hbac/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/hbac/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/ldap/</loc>
+    <loc>http://localhost:1313/en/tags/ldap/</loc>
     <lastmod>2026-05-28T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/ldap/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/ldap/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/ldap/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/linux-security/</loc>
+    <loc>http://localhost:1313/en/tags/linux-security/</loc>
     <lastmod>2026-05-28T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/linux-security/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/linux-security/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/linux-security/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/sso/</loc>
+    <loc>http://localhost:1313/en/tags/sso/</loc>
     <lastmod>2026-05-28T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/sso/"
+                href="http://localhost:1313/tags/sso/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://localhost:1313/tags/sso/"
+                href="http://localhost:1313/en/tags/sso/"
                 />
   </url><url>
-    <loc>http://localhost:1313/posts/lab3-pki-signature/</loc>
+    <loc>http://localhost:1313/en/posts/lab3-pki-signature/</loc>
     <lastmod>2026-04-17T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/posts/lab3-pki-signature/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/posts/lab3-pki-signature/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/posts/lab3-pki-signature/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/crl/</loc>
+    <loc>http://localhost:1313/en/tags/crl/</loc>
     <lastmod>2026-03-19T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/crl/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/crl/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/crl/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/lab/</loc>
+    <loc>http://localhost:1313/en/tags/lab/</loc>
     <lastmod>2026-03-19T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/lab/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/lab/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/lab/"
+                />
   </url><url>
-    <loc>http://localhost:1313/posts/lab2-crl-ocsp/</loc>
+    <loc>http://localhost:1313/en/posts/lab2-crl-ocsp/</loc>
     <lastmod>2026-03-19T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/posts/lab2-crl-ocsp/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/posts/lab2-crl-ocsp/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/posts/lab2-crl-ocsp/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/ocsp/</loc>
+    <loc>http://localhost:1313/en/tags/ocsp/</loc>
     <lastmod>2026-03-19T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/ocsp/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/ocsp/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/ocsp/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/openssl/</loc>
+    <loc>http://localhost:1313/en/tags/openssl/</loc>
     <lastmod>2026-03-19T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/openssl/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/openssl/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/openssl/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/pki/</loc>
+    <loc>http://localhost:1313/en/tags/pki/</loc>
     <lastmod>2026-03-19T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/tags/pki/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/tags/pki/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/tags/pki/"
+                />
   </url><url>
-    <loc>http://localhost:1313/tags/africa/</loc>
+    <loc>http://localhost:1313/en/tags/africa/</loc>
     <lastmod>2026-03-17T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/digital-sovereignty/</loc>
+    <loc>http://localhost:1313/en/tags/digital-sovereignty/</loc>
     <lastmod>2026-03-17T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/posts/declaration-cotonou/</loc>
+    <loc>http://localhost:1313/en/posts/declaration-cotonou/</loc>
     <lastmod>2026-03-17T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/posts/declaration-cotonou/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
                 href="http://localhost:1313/posts/declaration-cotonou/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/en/posts/declaration-cotonou/"
+                />
   </url><url>
-    <loc>http://localhost:1313/about/</loc>
+    <loc>http://localhost:1313/en/about/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="http://localhost:1313/fr/about/"
+                href="http://localhost:1313/about/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://localhost:1313/about/"
+                href="http://localhost:1313/en/about/"
                 />
   </url>
 </urlset>

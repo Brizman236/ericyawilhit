@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>AWS Infrastructure as Code : Déployer TechSahel avec Terraform | Eric Yawilhit</title>
+<meta name="keywords" content="AWS, Cloud Engineering, Terraform, EC2, Amazon RDS, Amazon S3, IAM">
+<meta name="description" content="Déploiement d&#39;une application web sur AWS avec Terraform : conception du réseau, hébergement sur EC2, base PostgreSQL sur RDS, stockage des images sur S3 et gestion des permissions et des secrets.">
+<meta name="author" content="">
+<link rel="canonical" href="http://localhost:1313/posts/techsahel/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.b5fd263ccae51d606533024090f1c905cbe0c43031a573aaf3816fbfe03073ad.css" integrity="sha256-tf0mPMrlHWBlMwJAkPHJBcvgxDAxpXOq84Fvv&#43;Awc60=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-96x96.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="fr" href="http://localhost:1313/posts/techsahel/">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/en/posts/techsahel/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta name="google-site-verification" content="neuxaaEVX2P7_DKJN7BwBiT5koKTDoRNI22sktsLktM" />
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+</style>
+
+<style>
+@import url('https://fonts.cdnfonts.com/css/tt-hoves-pro-trial');
+</style>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&display=swap');
+</style>
+
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Eric Yawilhit" />
+<link rel="manifest" href="/site.webmanifest" />
+
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://yourdomain.com/" />
+<meta property="og:title" content="Eric Yawilhit — Cybersecurity & Systems Architecture" />
+<meta property="og:description" content="Lab writeups, identity management, PKI, and cloud infrastructure notes." />
+<meta property="og:image" content="https://ericyawilhit.netlify.app/images/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content="https://ericyawilhit.netlify.app/" />
+<meta name="twitter:title" content="Eric Yawilhit — Cybersecurity & Systems Architecture" />
+<meta name="twitter:description" content="Lab writeups, identity management, PKI, and cloud infrastructure notes." />
+<meta name="twitter:image" content="https://ericyawilhit.netlify.app/images/og-default.png" />
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Eric Yawilhit (Alt + H)">Eric Yawilhit</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                    <ul class="lang-switch"><li>|</li>
+                        <li>
+                            <a href="http://localhost:1313/en/" title="EN"
+                                aria-label="EN">En</a>
+                        </li>
+                    </ul>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/posts/" title="Articles">
+                    <span>Articles</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="À propos">
+                    <span>À propos</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      AWS Infrastructure as Code : Déployer TechSahel avec Terraform
+    </h1>
+    <div class="post-description">
+      Déploiement d&#39;une application web sur AWS avec Terraform : conception du réseau, hébergement sur EC2, base PostgreSQL sur RDS, stockage des images sur S3 et gestion des permissions et des secrets.
+    </div>
+    <div class="post-meta"><span title='2026-10-27 00:00:00 +0000 UTC'>27 octobre 2026</span>&nbsp;|&nbsp;<span>Traductions:</span>
+<ul class="i18n_list">
+    <li>
+        <a href="http://localhost:1313/en/posts/techsahel/">En</a>
+    </li>
+</ul>
+
+</div>
+  </header> 
+<figure class="entry-cover">
+        <img loading="eager" src="http://localhost:1313/images/techsahel.cover.fr.png" alt="">
+        
+</figure><div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table des matières</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#1-introduction--du-workload-applicatif-au-cloud" aria-label="1. Introduction — Du workload applicatif au cloud">1. Introduction — Du workload applicatif au cloud</a><ul>
+                        <ul>
+                        <ul>
+                        
+                <li>
+                    <a href="#ressources-du-projet" aria-label="Ressources du projet">Ressources du projet</a></li></ul>
+                    </ul>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#2-le-workload--comprendre-ce-que-nous-d%c3%a9ployons" aria-label="2. Le workload — Comprendre ce que nous déployons">2. Le workload — Comprendre ce que nous déployons</a></li>
+                <li>
+                    <a href="#3-concevoir-larchitecture--s%c3%a9parer-les-responsabilit%c3%a9s" aria-label="3. Concevoir l&rsquo;architecture — Séparer les responsabilités">3. Concevoir l&rsquo;architecture — Séparer les responsabilités</a><ul>
+                        
+                <li>
+                    <a href="#31-topologie-de-linfrastructure-aws" aria-label="3.1. Topologie de l&rsquo;infrastructure AWS">3.1. Topologie de l&rsquo;infrastructure AWS</a></li>
+                <li>
+                    <a href="#32-s%c3%a9paration-des-responsabilit%c3%a9s-applicatives-et-des-donn%c3%a9es" aria-label="3.2. Séparation des responsabilités applicatives et des données">3.2. Séparation des responsabilités applicatives et des données</a></li>
+                <li>
+                    <a href="#33-segmentation-r%c3%a9seau-et-contr%c3%b4le-des-communications" aria-label="3.3. Segmentation réseau et contrôle des communications">3.3. Segmentation réseau et contrôle des communications</a></li>
+                <li>
+                    <a href="#34-gestion-des-identit%c3%a9s-et-des-permissions" aria-label="3.4. Gestion des identités et des permissions">3.4. Gestion des identités et des permissions</a></li>
+                <li>
+                    <a href="#4-limites-rencontr%c3%a9es-et-compromis-techniques" aria-label="4. Limites rencontrées et compromis techniques">4. Limites rencontrées et compromis techniques</a><ul>
+                        
+                <li>
+                    <a href="#41-disponibilit%c3%a9-et-tol%c3%a9rance-aux-pannes" aria-label="4.1. Disponibilité et tolérance aux pannes">4.1. Disponibilité et tolérance aux pannes</a></li>
+                <li>
+                    <a href="#42-exposition-publique-et-absence-de-nom-de-domaine" aria-label="4.2. Exposition publique et absence de nom de domaine">4.2. Exposition publique et absence de nom de domaine</a></li>
+                <li>
+                    <a href="#43-gestion-des-images-et-exposition-du-stockage-objet" aria-label="4.3. Gestion des images et exposition du stockage objet">4.3. Gestion des images et exposition du stockage objet</a></li>
+                <li>
+                    <a href="#44-observabilit%c3%a9-et-r%c3%a9ponse-aux-incidents" aria-label="4.4. Observabilité et réponse aux incidents">4.4. Observabilité et réponse aux incidents</a></li>
+                <li>
+                    <a href="#45-automatisation-et-reproductibilit%c3%a9-de-linfrastructure" aria-label="4.5. Automatisation et reproductibilité de l&rsquo;infrastructure">4.5. Automatisation et reproductibilité de l&rsquo;infrastructure</a></li></ul>
+                </li>
+                <li>
+                    <a href="#7-validation-du-d%c3%a9ploiement" aria-label="7. Validation du déploiement">7. Validation du déploiement</a><ul>
+                        
+                <li>
+                    <a href="#71-validation-fonctionnelle" aria-label="7.1. Validation fonctionnelle">7.1. Validation fonctionnelle</a></li>
+                <li>
+                    <a href="#72-validation-de-linfrastructure-et-de-la-communication-entre-les-composants" aria-label="7.2. Validation de l&rsquo;infrastructure et de la communication entre les composants">7.2. Validation de l&rsquo;infrastructure et de la communication entre les composants</a></li>
+                <li>
+                    <a href="#73-v%c3%a9rification-de-lexposition-r%c3%a9seau" aria-label="7.3. Vérification de l&rsquo;exposition réseau">7.3. Vérification de l&rsquo;exposition réseau</a></li>
+                <li>
+                    <a href="#74-bilan-de-validation" aria-label="7.4. Bilan de validation">7.4. Bilan de validation</a></li>
+                <li>
+                    <a href="#46-un-p%c3%a9rim%c3%a8tre-volontairement-limit%c3%a9" aria-label="4.6. Un périmètre volontairement limité">4.6. Un périmètre volontairement limité</a></li></ul>
+                </li>
+                <li>
+                    <a href="#conclusion--du-d%c3%a9ploiement-%c3%a0-la-compr%c3%a9hension-du-workload" aria-label="Conclusion — Du déploiement à la compréhension du workload">Conclusion — Du déploiement à la compréhension du workload</a>
+                </li>
+            </ul>
+            </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><h1 id="1-introduction--du-workload-applicatif-au-cloud">1. Introduction — Du workload applicatif au cloud<a hidden class="anchor" aria-hidden="true" href="#1-introduction--du-workload-applicatif-au-cloud">#</a></h1>
+<p>TechSahel est une PME sénégalaise fictive spécialisée dans la vente de solutions informatiques. Pour présenter son catalogue de produits et permettre à ses clients de demander des devis, l&rsquo;entreprise dispose d&rsquo;une application web qu&rsquo;elle souhaite rendre accessible depuis Internet.</p>
+<p>L&rsquo;objectif de ce projet est de déployer cette application sur AWS en construisant une infrastructure capable d&rsquo;héberger le workload, de gérer ses dépendances et de contrôler les communications entre ses différents composants.</p>
+<p>Au-delà du déploiement de l&rsquo;application, ce projet constitue une mise en pratique de plusieurs compétences en Cloud Engineering :</p>
+<ul>
+<li>
+<p><strong>Conception réseau :</strong> construire un VPC, organiser les sous-réseaux, configurer les tables de routage et permettre l&rsquo;accès à Internet selon les besoins des ressources.</p>
+</li>
+<li>
+<p><strong>Intégration de services cloud :</strong> faire interagir une instance EC2, une base de données Amazon RDS, un bucket Amazon S3 et les services AWS de gestion de configuration et de secrets.</p>
+</li>
+<li>
+<p><strong>Déploiement applicatif :</strong> organiser l&rsquo;exécution de l&rsquo;application sur EC2, gérer son cycle de vie avec systemd et exposer le service web à travers Nginx.</p>
+</li>
+<li>
+<p><strong>Gestion des identités et des permissions :</strong> utiliser IAM pour autoriser les interactions nécessaires avec les services AWS et appliquer le principe du moindre privilège.</p>
+</li>
+<li>
+<p><strong>Validation du workload :</strong> vérifier que les fonctionnalités de l&rsquo;application et ses dépendances fonctionnent correctement après le déploiement.</p>
+</li>
+</ul>
+<p>Le projet est volontairement centré sur un workload applicatif de taille modeste. L&rsquo;objectif n&rsquo;est pas de construire une infrastructure d&rsquo;entreprise hautement disponible, mais de comprendre comment concevoir, déployer et sécuriser les composants nécessaires au fonctionnement d&rsquo;une application web dans le cloud.</p>
+<hr>
+<h4 id="ressources-du-projet">Ressources du projet<a hidden class="anchor" aria-hidden="true" href="#ressources-du-projet">#</a></h4>
+<ul>
+<li>
+<p><strong>Code de l’infrastructure :</strong> <a href="https://github.com/Brizman236/techsahel-infrastructure">TechSahel Infrastructure — Terraform</a></p>
+</li>
+<li>
+<p><strong>Code de l’application :</strong> <a href="https://github.com/Brizman236/lab_aws_deploy_web_app_source_code">TechSahel Product Catalog</a></p>
+</li>
+</ul>
+<hr>
+<h1 id="2-le-workload--comprendre-ce-que-nous-déployons">2. Le workload — Comprendre ce que nous déployons<a hidden class="anchor" aria-hidden="true" href="#2-le-workload--comprendre-ce-que-nous-déployons">#</a></h1>
+<p>Avant de concevoir l&rsquo;infrastructure, il est nécessaire de comprendre les fonctionnalités de l&rsquo;application et les données qu&rsquo;elle manipule. Ces éléments déterminent les besoins de stockage, les interactions entre les composants et les contrôles à mettre en place.</p>
+<p>L&rsquo;application TechSahel propose quatre fonctionnalités principales :</p>
+<ul>
+<li>
+<p><strong>Catalogue de produits :</strong> consulter les produits proposés par l&rsquo;entreprise.</p>
+</li>
+<li>
+<p><strong>Recherche :</strong> retrouver des produits selon différents critères.</p>
+</li>
+<li>
+<p><strong>Fiches produits :</strong> consulter les informations détaillées d&rsquo;un produit, notamment sa description, son prix et son image.</p>
+</li>
+<li>
+<p><strong>Demandes de devis :</strong> transmettre une demande de renseignement concernant un produit ou, plus généralement, les services de l&rsquo;entreprise.</p>
+</li>
+</ul>
+<p>Ces fonctionnalités impliquent plusieurs catégories de données :</p>
+<ul>
+<li>
+<p><strong>Catégories :</strong> organisent les produits en groupes cohérents.</p>
+</li>
+<li>
+<p><strong>Produits :</strong> contiennent les informations descriptives et commerciales nécessaires à l&rsquo;affichage du catalogue.</p>
+</li>
+<li>
+<p><strong>Demandes de devis :</strong> conservent les messages transmis par les visiteurs et leur association éventuelle avec un produit.</p>
+</li>
+<li>
+<p><strong>Images des produits :</strong> constituent des fichiers statiques utilisés par les pages du catalogue.</p>
+</li>
+</ul>
+<p>Les catégories, les produits et les demandes de devis présentent des relations structurées. Un produit appartient à une catégorie, tandis qu&rsquo;une demande de devis peut être associée à un produit sans que cette association soit obligatoire. Ces relations justifient l&rsquo;utilisation d&rsquo;une base de données relationnelle, dans laquelle les contraintes et les clés étrangères permettent de maintenir la cohérence des données.</p>
+<p>Les images, en revanche, ne nécessitent pas d&rsquo;être stockées sous forme de données binaires dans la base. Elles peuvent être conservées dans un stockage objet, tandis que la base de données contient uniquement leur référence.</p>
+<p>Cette distinction entre données relationnelles et fichiers statiques oriente directement le choix des services AWS : Amazon RDS pour les données structurées et Amazon S3 pour les images. Elle permet également de limiter les responsabilités de chaque composant.</p>
+<p>Le périmètre fonctionnel reste volontairement simple : l&rsquo;application ne gère ni comptes clients, ni authentification des visiteurs, ni panier, ni paiement en ligne. Elle sert de catalogue et de point d&rsquo;entrée pour les demandes de devis.</p>
+<h1 id="3-concevoir-larchitecture--séparer-les-responsabilités">3. Concevoir l&rsquo;architecture — Séparer les responsabilités<a hidden class="anchor" aria-hidden="true" href="#3-concevoir-larchitecture--séparer-les-responsabilités">#</a></h1>
+<p>L&rsquo;architecture de TechSahel repose sur la séparation des responsabilités entre les composants applicatifs, les services de stockage et les mécanismes de configuration et de contrôle des accès.</p>
+<p>Cette séparation permet de répondre aux besoins du workload sans concentrer toutes les fonctions sur un même serveur. Elle facilite également la compréhension des dépendances de l&rsquo;application et laisse la possibilité de faire évoluer certains composants indépendamment.</p>
+<h2 id="31-topologie-de-linfrastructure-aws">3.1. Topologie de l&rsquo;infrastructure AWS<a hidden class="anchor" aria-hidden="true" href="#31-topologie-de-linfrastructure-aws">#</a></h2>
+<p>La topologie ci-dessous représente l&rsquo;organisation des ressources AWS déployées pour héberger TechSahel. Elle met en évidence les frontières réseau, le placement des composants et les principaux flux nécessaires au fonctionnement de l&rsquo;application.</p>
+<p>Elle permet notamment de distinguer le point d&rsquo;entrée public, où les requêtes HTTP sont reçues par Nginx sur EC2, des ressources de données qui restent accessibles au sein du réseau privé. Elle illustre également la séparation entre les données relationnelles, les images des produits et les mécanismes de gestion de la configuration et des secrets.</p>
+<p><img loading="lazy" src="/images/techsahel-infrastructure.fr.png"></p>
+<h2 id="32-séparation-des-responsabilités-applicatives-et-des-données">3.2. Séparation des responsabilités applicatives et des données<a hidden class="anchor" aria-hidden="true" href="#32-séparation-des-responsabilités-applicatives-et-des-données">#</a></h2>
+<p>L&rsquo;application Flask est exécutée sur une instance Amazon EC2. Cette instance héberge la logique applicative et traite les requêtes reçues par le serveur web.</p>
+<p>Les données métier sont externalisées vers Amazon RDS for PostgreSQL. L&rsquo;application utilise cette base pour lire les produits et les catégories, ainsi que pour enregistrer les demandes de devis. Cette séparation évite de faire dépendre la persistance des données du cycle de vie de l&rsquo;instance EC2.</p>
+<p>Les images des produits sont conservées dans Amazon S3. La base de données ne stocke que les références nécessaires à leur affichage. Les images sont ensuite servies depuis leurs URL S3, selon les règles d&rsquo;accès définies pour les objets concernés.</p>
+<p>Enfin, la configuration et les secrets sont gérés séparément du code applicatif. AWS Systems Manager Parameter Store contient les paramètres de fonctionnement de l&rsquo;application, tandis qu&rsquo;AWS Secrets Manager conserve les informations sensibles nécessaires à son exécution, notamment les identifiants de connexion à la base de données et la clé secrète Flask.</p>
+<p>Cette organisation évite d&rsquo;intégrer directement les paramètres propres à l&rsquo;environnement de production et les secrets dans le code source. Elle permet de faire évoluer la configuration sans devoir modifier la logique métier de l&rsquo;application.</p>
+<h2 id="33-segmentation-réseau-et-contrôle-des-communications">3.3. Segmentation réseau et contrôle des communications<a hidden class="anchor" aria-hidden="true" href="#33-segmentation-réseau-et-contrôle-des-communications">#</a></h2>
+<p>L&rsquo;infrastructure est déployée dans un VPC AWS afin de définir un espace réseau isolé et de contrôler les communications entre les composants.</p>
+<p>Le VPC comprend trois sous-réseaux : un sous-réseau public destiné à l&rsquo;instance EC2 et deux sous-réseaux privés utilisés pour le placement de la base de données et son DB subnet group.</p>
+<p>Le sous-réseau public dispose d&rsquo;une route vers une Internet Gateway. L&rsquo;instance EC2 reçoit une adresse IPv4 publique qui permet aux visiteurs d&rsquo;accéder à l&rsquo;application depuis Internet. Cette adresse est attribuée automatiquement et peut changer selon le cycle de vie de l&rsquo;instance.</p>
+<p>La base Amazon RDS est placée dans les sous-réseaux privés et n&rsquo;est pas directement exposée à Internet. Ses communications avec l&rsquo;application passent par le réseau privé du VPC.</p>
+<p>Deux Security Groups encadrent les flux principaux :</p>
+<ul>
+<li>
+<p><strong>Security Group de l&rsquo;instance EC2 :</strong> autorise le trafic HTTP entrant sur le port 80 depuis Internet. Gunicorn écoute uniquement sur l&rsquo;adresse locale <code>127.0.0.1:8000</code>, de sorte que les requêtes externes passent par Nginx plutôt que d&rsquo;accéder directement au serveur applicatif.</p>
+</li>
+<li>
+<p><strong>Security Group de la base RDS :</strong> autorise le trafic PostgreSQL entrant sur le port 5432 uniquement depuis le Security Group de l&rsquo;instance EC2.</p>
+</li>
+</ul>
+<p>Cette segmentation réduit l&rsquo;exposition directe de la base de données et limite les chemins de communication nécessaires au fonctionnement du workload. Elle ne rend pas l&rsquo;infrastructure invulnérable, mais contribue à réduire sa surface d&rsquo;attaque.</p>
+<h2 id="34-gestion-des-identités-et-des-permissions">3.4. Gestion des identités et des permissions<a hidden class="anchor" aria-hidden="true" href="#34-gestion-des-identités-et-des-permissions">#</a></h2>
+<p>Le contrôle des accès repose sur plusieurs identités distinctes, chacune intervenant dans un périmètre particulier.</p>
+<p>Pour les interactions avec les services AWS, un rôle IAM est associé à un instance profile attaché à EC2. Ce rôle autorise l&rsquo;application à récupérer les paramètres nécessaires depuis Parameter Store et les secrets depuis Secrets Manager. Les permissions sont limitées aux actions et aux ressources requises par le workload, sans intégrer de clés d&rsquo;accès AWS permanentes dans le code.</p>
+<p>L&rsquo;accès à la base de données utilise un compte PostgreSQL dédié à l&rsquo;application. Ses permissions sont limitées aux opérations nécessaires sur les données métier : lecture des produits et des catégories, ainsi qu&rsquo;enregistrement des demandes de devis. Les informations d&rsquo;authentification correspondantes sont conservées dans Secrets Manager.</p>
+<p>Au niveau du système d&rsquo;exploitation, l&rsquo;application est exécutée sous un compte de service Linux dédié, nommé <code>techsahel</code>. Ce compte est distinct de l&rsquo;utilisateur administratif utilisé pour les opérations de maintenance. Le processus applicatif s&rsquo;exécute ainsi avec des permissions locales limitées à ce dont il a besoin pour lire les fichiers de l&rsquo;application et exécuter le service.</p>
+<p>Enfin, le bucket S3 permet la lecture publique des images destinées aux visiteurs, selon la politique d&rsquo;accès définie pour les objets concernés. Cette exposition est distincte des permissions IAM accordées à l&rsquo;instance EC2 : le rôle de l&rsquo;instance n&rsquo;a pas besoin d&rsquo;un accès S3 en lecture pour construire les URL publiques des images si celles-ci sont directement servies depuis le bucket.</p>
+<p>L&rsquo;ensemble de ces choix vise à éviter qu&rsquo;une seule identité dispose de tous les accès. Les permissions réseau, les permissions AWS, les droits sur la base de données et les permissions locales Linux constituent des contrôles complémentaires, chacun adapté à son propre périmètre.</p>
+<h2 id="4-limites-rencontrées-et-compromis-techniques">4. Limites rencontrées et compromis techniques<a hidden class="anchor" aria-hidden="true" href="#4-limites-rencontrées-et-compromis-techniques">#</a></h2>
+<p>Le déploiement de TechSahel m&rsquo;a permis de constater qu&rsquo;une architecture cloud ne se résume pas à assembler des services. Chaque choix implique des avantages, des contraintes et parfois des risques qu&rsquo;il faut accepter, atténuer ou reporter en fonction des objectifs du projet.</p>
+<p>L&rsquo;objectif était de déployer un workload fonctionnel, de comprendre les mécanismes qui relient ses composants et de mettre en pratique les fondamentaux du Cloud Engineering. Il ne s&rsquo;agissait pas de construire dès le départ une plateforme de production hautement disponible.</p>
+<h3 id="41-disponibilité-et-tolérance-aux-pannes">4.1. Disponibilité et tolérance aux pannes<a hidden class="anchor" aria-hidden="true" href="#41-disponibilité-et-tolérance-aux-pannes">#</a></h3>
+<p>L&rsquo;application repose sur une seule instance EC2 et une instance Amazon RDS configurée en Single-AZ. Cette architecture permet de séparer le calcul de la base de données tout en conservant une infrastructure relativement simple.</p>
+<p>Cependant, elle présente un point de défaillance potentiel à chaque niveau. Si l&rsquo;instance EC2 devient indisponible, l&rsquo;application ne peut plus répondre aux visiteurs. Si la base de données devient inaccessible, les fonctionnalités qui dépendent des données ne peuvent plus fonctionner normalement.</p>
+<p>La présence de deux sous-réseaux privés dans le groupe de sous-réseaux RDS ne signifie pas que la base de données est déployée sur plusieurs zones de disponibilité. Le nombre de sous-réseaux disponibles pour RDS et le mode de déploiement effectif de la base de données sont deux notions distinctes.</p>
+<p>Pour ce projet, j&rsquo;ai accepté cette limite afin de conserver une architecture simple. Une évolution vers une architecture plus résiliente pourrait inclure une configuration Multi-AZ pour RDS, ainsi qu&rsquo;un mécanisme de remplacement ou de redémarrage automatisé du serveur applicatif.</p>
+<p>Ces améliorations ne sont toutefois pas interchangeables : la haute disponibilité de la base de données ne garantit pas, à elle seule, la disponibilité de l&rsquo;application.</p>
+<h3 id="42-exposition-publique-et-absence-de-nom-de-domaine">4.2. Exposition publique et absence de nom de domaine<a hidden class="anchor" aria-hidden="true" href="#42-exposition-publique-et-absence-de-nom-de-domaine">#</a></h3>
+<p>L&rsquo;application est accessible via une adresse IPv4 publique attribuée automatiquement à l&rsquo;instance EC2. Nginx reçoit les requêtes HTTP sur le port 80 et les transmet à Gunicorn, qui écoute uniquement sur l&rsquo;interface locale, à l&rsquo;adresse <code>127.0.0.1:8000</code>.</p>
+<p>Cette configuration limite l&rsquo;exposition directe du serveur applicatif : le port 8000 n&rsquo;est pas ouvert à Internet, et les visiteurs passent par Nginx.</p>
+<p>Cependant, l&rsquo;utilisation d&rsquo;une adresse IPv4 publique dynamique présente une limite opérationnelle. Cette adresse peut changer lorsque l&rsquo;instance est arrêtée puis redémarrée. En outre, l&rsquo;application ne dispose actuellement ni d&rsquo;un nom de domaine personnalisé ni d&rsquo;une configuration HTTPS.
+../../Images/topologie_techsahel_aws.png
+Le choix de conserver cette configuration permet de limiter le périmètre du projet. Il ne signifie pas que HTTP constitue une solution adaptée à une mise en production exposant des utilisateurs réels.</p>
+<p>Une prochaine évolution pourrait associer un nom de domaine, une adresse IP stable si nécessaire et un certificat TLS, afin de chiffrer les communications entre les visiteurs et le serveur.</p>
+<h3 id="43-gestion-des-images-et-exposition-du-stockage-objet">4.3. Gestion des images et exposition du stockage objet<a hidden class="anchor" aria-hidden="true" href="#43-gestion-des-images-et-exposition-du-stockage-objet">#</a></h3>
+<p>Les images des produits sont hébergées dans Amazon S3, tandis que la base de données conserve leurs références. Cette séparation évite de stocker les fichiers binaires directement dans PostgreSQL et permet à l&rsquo;application de construire les URL des images à partir d&rsquo;une configuration.</p>
+<p>Dans l&rsquo;implémentation actuelle, les images sont accessibles publiquement depuis S3. L&rsquo;application n&rsquo;a donc pas besoin de récupérer elle-même chaque fichier avec son rôle IAM pour les afficher aux visiteurs.</p>
+<p>Ce choix simplifie le fonctionnement du catalogue, mais il implique de contrôler précisément les objets exposés publiquement. Le caractère public des images ne doit pas conduire à rendre accessibles des fichiers qui n&rsquo;ont pas vocation à être diffusés.</p>
+<p>Une évolution possible consisterait à placer les images derrière Amazon CloudFront, voire à utiliser un accès privé au bucket lorsque les besoins le justifient. Le choix dépendrait notamment des exigences de diffusion, du volume de trafic et du niveau de contrôle souhaité.</p>
+<h3 id="44-observabilité-et-réponse-aux-incidents">4.4. Observabilité et réponse aux incidents<a hidden class="anchor" aria-hidden="true" href="#44-observabilité-et-réponse-aux-incidents">#</a></h3>
+<p>L&rsquo;application dispose de journaux, d&rsquo;un endpoint <code>/health</code> et de contrôles permettant de vérifier son fonctionnement ainsi que l&rsquo;accessibilité de la base de données. Ces mécanismes facilitent les vérifications après déploiement et les premières opérations de diagnostic.</p>
+<p>Ils ne constituent toutefois pas une stratégie complète d&rsquo;observabilité. Un endpoint de santé peut confirmer qu&rsquo;un service répond au moment du test, mais il ne permet pas à lui seul de détecter toutes les dégradations, de conserver un historique des performances ou de déclencher une intervention en cas d&rsquo;incident.</p>
+<p>Pour ce workload, je n&rsquo;ai pas considéré nécessaire d&rsquo;ajouter immédiatement un SIEM ou une plateforme EDR dédiée. Ce choix relève du périmètre du projet et non d&rsquo;une absence de risque : même un catalogue public peut subir des tentatives d&rsquo;exploitation, des abus de formulaire ou des interruptions de service.</p>
+<p>Dans une infrastructure d&rsquo;entreprise comprenant plusieurs serveurs, identités, applications et sources de journaux, des mécanismes centralisés de supervision et de détection deviendraient plus pertinents. Une évolution de TechSahel pourrait commencer par des métriques, des alertes et une centralisation des journaux adaptées aux besoins réels du workload.</p>
+<h3 id="45-automatisation-et-reproductibilité-de-linfrastructure">4.5. Automatisation et reproductibilité de l&rsquo;infrastructure<a hidden class="anchor" aria-hidden="true" href="#45-automatisation-et-reproductibilité-de-linfrastructure">#</a></h3>
+<p>Le déploiement m&rsquo;a permis de configurer et de relier plusieurs services AWS : VPC, sous-réseaux, groupes de sécurité, EC2, RDS, S3, IAM, Systems Manager Parameter Store et Secrets Manager.</p>
+<p>Cependant, la réussite d&rsquo;un déploiement ne garantit pas que celui-ci puisse être reproduit facilement. Lorsque des ressources et des configurations sont créées ou modifiées manuellement, une partie de la connaissance nécessaire à leur reconstruction peut rester dans l&rsquo;historique des opérations plutôt que dans un code versionné.</p>
+<p>C&rsquo;est notamment pour cette raison que l&rsquo;infrastructure Terraform doit faire partie des livrables du projet. L&rsquo;objectif est de décrire les ressources, leurs dépendances et leurs paramètres dans des fichiers versionnés, afin de rendre les changements plus lisibles et les déploiements plus reproductibles.</p>
+<p>Il faut néanmoins distinguer deux étapes : une infrastructure déjà déployée et vérifiée manuellement, et sa formalisation ultérieure dans Terraform. La présence future de fichiers Terraform dans le dépôt ne signifie pas, à elle seule, que l&rsquo;infrastructure existante a été créée par Terraform.</p>
+<h2 id="7-validation-du-déploiement">7. Validation du déploiement<a hidden class="anchor" aria-hidden="true" href="#7-validation-du-déploiement">#</a></h2>
+<p>Après le déploiement de l&rsquo;infrastructure avec Terraform et la configuration de l&rsquo;instance EC2, j&rsquo;ai effectué une série de vérifications afin de confirmer que les différents composants fonctionnaient ensemble et que l&rsquo;application répondait aux besoins définis.</p>
+<p>La validation a porté sur trois aspects : le fonctionnement de l&rsquo;application, la communication entre ses composants et l&rsquo;exposition réseau du service.</p>
+<h3 id="71-validation-fonctionnelle">7.1. Validation fonctionnelle<a hidden class="anchor" aria-hidden="true" href="#71-validation-fonctionnelle">#</a></h3>
+<p>Les principales fonctionnalités ont été testées depuis le navigateur : affichage de la page d&rsquo;accueil, consultation du catalogue, recherche de produits, accès aux fiches détaillées et soumission d&rsquo;une demande de devis.</p>
+<p>Ces vérifications ont confirmé que l&rsquo;application était accessible depuis Internet et que les parcours essentiels étaient opérationnels.</p>
+<p><img loading="lazy" src="/images/Pasted%20image%2020261027134442.png">
+<em>Figure 1 — Interface publique de TechSahel après le déploiement sur AWS.</em></p>
+<p><img loading="lazy" src="/images/Pasted%20image%2020261027134515.png">
+<em>Figure 2 — Vérification d&rsquo;une fonctionnalité métier de l&rsquo;application.</em></p>
+<h3 id="72-validation-de-linfrastructure-et-de-la-communication-entre-les-composants">7.2. Validation de l&rsquo;infrastructure et de la communication entre les composants<a hidden class="anchor" aria-hidden="true" href="#72-validation-de-linfrastructure-et-de-la-communication-entre-les-composants">#</a></h3>
+<p>L&rsquo;application repose sur plusieurs services ayant des responsabilités distinctes : EC2 héberge le serveur applicatif, RDS conserve les données relationnelles et S3 fournit les images des produits. Parameter Store et Secrets Manager fournissent respectivement la configuration et les secrets nécessaires à l&rsquo;exécution.</p>
+<p>Le bon fonctionnement du catalogue et l&rsquo;accès aux données ont permis de vérifier que ces composants étaient correctement intégrés dans le scénario testé.</p>
+<p>L&rsquo;endpoint <code>/health</code> a également été interrogé. Il a retourné un statut HTTP 200 et une réponse JSON indiquant que l&rsquo;application et la base de données étaient disponibles au moment du contrôle.</p>
+<p><img loading="lazy" src="/images/Pasted%20image%2020261027134615.png"></p>
+<h3 id="73-vérification-de-lexposition-réseau">7.3. Vérification de l&rsquo;exposition réseau<a hidden class="anchor" aria-hidden="true" href="#73-vérification-de-lexposition-réseau">#</a></h3>
+<p>J&rsquo;ai également vérifié le chemin d&rsquo;accès à l&rsquo;application. Les requêtes HTTP publiques arrivent sur Nginx, qui transmet les requêtes à Gunicorn sur l&rsquo;interface locale de l&rsquo;instance EC2.</p>
+<p>Le port 8000 n&rsquo;étant pas ouvert dans le groupe de sécurité de l&rsquo;instance, il n&rsquo;est pas directement accessible depuis Internet. Cette vérification permet de confirmer que l&rsquo;accès public passe par le point d&rsquo;entrée prévu, sur le port 80.</p>
+<p><img loading="lazy" src="/images/Pasted%20image%2020261027134729.png">
+<em>Figure 4 — Vérification de l&rsquo;exposition réseau : accès via le point d&rsquo;entrée public et absence d&rsquo;accès direct au port applicatif.</em></p>
+<h3 id="74-bilan-de-validation">7.4. Bilan de validation<a hidden class="anchor" aria-hidden="true" href="#74-bilan-de-validation">#</a></h3>
+<p>Les vérifications réalisées ont confirmé que les fonctionnalités principales étaient opérationnelles et que les composants nécessaires au fonctionnement du workload communiquaient correctement dans les conditions testées.</p>
+<p>Ces résultats valident le scénario de déploiement réalisé. Ils ne démontrent toutefois pas la haute disponibilité, la capacité à supporter une forte charge ou l&rsquo;absence de vulnérabilités. Ces aspects nécessiteraient des tests spécifiques supplémentaires.</p>
+<h3 id="46-un-périmètre-volontairement-limité">4.6. Un périmètre volontairement limité<a hidden class="anchor" aria-hidden="true" href="#46-un-périmètre-volontairement-limité">#</a></h3>
+<p>Enfin, TechSahel reste une application monolithique exécutée sur une seule instance EC2. Elle ne possède ni système de comptes clients, ni panier, ni paiement en ligne. Les visiteurs peuvent consulter le catalogue et transmettre des demandes de devis.</p>
+<p>Cette simplicité est intentionnelle. Elle permet de concentrer l&rsquo;effort sur le déploiement, la segmentation réseau, les identités techniques, la configuration externalisée, la gestion des secrets et les relations entre les services cloud.</p>
+<p>Le projet ne cherche donc pas à démontrer toutes les capacités d&rsquo;AWS. Il cherche à montrer comment un workload applicatif relativement simple peut être déployé en tenant compte de responsabilités distinctes, de contraintes concrètes et de choix techniques explicitables.</p>
+<p>Les améliorations possibles doivent être évaluées selon les besoins futurs : disponibilité attendue, exposition des données, volume de trafic, exigences de sécurité et coût d&rsquo;exploitation. Elles ne constituent pas toutes des prérequis à l&rsquo;objectif pédagogique initial.</p>
+<h2 id="conclusion--du-déploiement-à-la-compréhension-du-workload">Conclusion — Du déploiement à la compréhension du workload<a hidden class="anchor" aria-hidden="true" href="#conclusion--du-déploiement-à-la-compréhension-du-workload">#</a></h2>
+<p>Le projet TechSahel m&rsquo;a permis de mettre en pratique les fondamentaux du Cloud Engineering à travers le déploiement d&rsquo;un workload applicatif réel dans sa structure, bien que fictif dans son contexte métier.</p>
+<p>Au-delà de la mise en ligne du catalogue, ce projet m&rsquo;a amené à travailler sur la segmentation réseau, la gestion des identités et des permissions, la séparation des données et des assets, l&rsquo;externalisation de la configuration, la gestion des secrets et le déploiement d&rsquo;une application sur EC2. L&rsquo;utilisation de Terraform a permis de décrire l&rsquo;infrastructure sous forme de code, tandis que la configuration de l&rsquo;instance a nécessité des interventions manuelles.</p>
+<p>Cette expérience m&rsquo;a surtout appris qu&rsquo;un workload fonctionnel ne suffit pas à démontrer la qualité d&rsquo;une architecture. Il faut également comprendre les communications entre ses composants, les permissions accordées, les limites de disponibilité et les conséquences des choix effectués.</p>
+<p>TechSahel ne constitue pas une architecture hautement disponible ni une plateforme prête à répondre à toutes les exigences d&rsquo;un environnement de production. Il représente plutôt une base fonctionnelle dont les décisions techniques peuvent être expliquées, les limites identifiées et les évolutions envisagées.</p>
+<p>L&rsquo;objectif de ce projet n&rsquo;était pas de mobiliser le plus grand nombre possible de services AWS, mais de comprendre comment les assembler de manière cohérente pour répondre aux besoins d&rsquo;un workload.</p>
+<p>C&rsquo;est cette démarche que je souhaite poursuivre : construire, observer, comprendre les mécanismes en jeu et améliorer progressivement les architectures à partir de besoins concrets.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/aws/">AWS</a></li>
+      <li><a href="http://localhost:1313/tags/cloud-engineering/">Cloud Engineering</a></li>
+      <li><a href="http://localhost:1313/tags/terraform/">Terraform</a></li>
+      <li><a href="http://localhost:1313/tags/ec2/">EC2</a></li>
+      <li><a href="http://localhost:1313/tags/amazon-rds/">Amazon RDS</a></li>
+      <li><a href="http://localhost:1313/tags/amazon-s3/">Amazon S3</a></li>
+      <li><a href="http://localhost:1313/tags/iam/">IAM</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="next" href="http://localhost:1313/posts/nexgen-lab3-part3/">
+    <span class="title">Suivant »</span>
+    <br>
+    <span>Sécurisation d&#39;Active Directory : Protection des identités, des identifiants et de l&#39;authentification (Partie 3)</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">Eric Yawilhit</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

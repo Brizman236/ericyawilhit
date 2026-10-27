@@ -5,29 +5,29 @@
     <link>http://localhost:1313/tags/active-directory/</link>
     <description>Recent content in Active Directory on Eric Yawilhit</description>
     <generator>Hugo</generator>
-    <language>en</language>
+    <language>fr</language>
     <lastBuildDate>Tue, 01 Sep 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/active-directory/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Active Directory Hardening: Identity, Credential &amp; Authentication Protection (Part 3)</title>
+      <title>Sécurisation d&#39;Active Directory : Protection des identités, des identifiants et de l&#39;authentification (Partie 3)</title>
       <link>http://localhost:1313/posts/nexgen-lab3-part3/</link>
       <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/nexgen-lab3-part3/</guid>
-      <description>A practical implementation of Active Directory hardening from an IAM perspective, covering administrative tiering, gMSA migration, Windows LAPS, and authentication policy hardening.</description>
+      <description>Mise en œuvre pratique du durcissement d&amp;rsquo;Active Directory sous l&amp;rsquo;angle IAM, avec la migration vers les gMSA, Windows LAPS et le durcissement des politiques d&amp;rsquo;authentification.</description>
     </item>
     <item>
-      <title>Hardening Active Directory: Enterprise Access Model &amp; Administrative Tiering (Part 2)</title>
+      <title>Sécurisation d&#39;Active Directory : Enterprise Access Model &amp; Segmentation Administrative (Partie 2)</title>
       <link>http://localhost:1313/posts/nexgen-lab3-part2/</link>
       <pubDate>Mon, 24 Aug 2026 23:24:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/nexgen-lab3-part2/</guid>
-      <description>Implementing Microsoft&amp;rsquo;s Enterprise Access Model in Active Directory through OU restructuring, administrative privilege delegation, and Deny Logon GPO enforcement.</description>
+      <description>Mise en œuvre du modèle d&amp;rsquo;accès d&amp;rsquo;entreprise de Microsoft dans Active Directory via la restructuration des OU, la délégation des privilèges administratifs et l&amp;rsquo;application des GPO de refus d&amp;rsquo;ouverture de session.</description>
     </item>
     <item>
-      <title>Lab 3/5 (Part 1): The Emergency Active Directory Audit</title>
+      <title>Lab 3/5 (Partie 1) : L&#39;Audit d&#39;Urgence Active Directory</title>
       <link>http://localhost:1313/posts/nexgen-lab3-part1/</link>
       <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/nexgen-lab3-part1/</guid>
-      <description>Addressing the security risks of an SSO federating an unhardened directory, this technical guide details an emergency Active Directory audit. Through a hands-on lab using Wazuh, PowerShell, and GPOs, discover how to quantify identity vulnerabilities (Kerberoasting, missing tiering, insecure service accounts) before remediating the source directory.</description>
+      <description>Face aux risques de compromission liés à un SSO fédérant un annuaire non durci, ce guide technique détaille l&amp;#39;audit d&amp;#39;urgence d&amp;#39;un domaine Active Directory. À travers un laboratoire pratique utilisant Wazuh, PowerShell et GPO, découvrez comment quantifier les failles d&amp;#39;identités (Kerberoasting, tiering absent, comptes de service vulnérables) avant d&amp;#39;engager la remédiation de l&amp;#39;annuaire source.</description>
     </item>
   </channel>
 </rss>

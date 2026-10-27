@@ -1,5 +1,5 @@
 baseURL = "https://ericyawilhit.netlify.app/"
-defaultContentLanguage = "en"
+defaultContentLanguage = "fr"
 defaultContentLanguageInSubdir = false
 title = "Eric Yawilhit"
 theme = "PaperMod"
@@ -26,7 +26,7 @@ enableRobotsTXT = true
     
     [languages.fr.params]
       showtoc = true
-      tocopen = false
+      tocopen = true
       ShowPostNavLinks = true
     
     [languages.fr.params.profileMode]

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Amazon S3 on Eric Yawilhit</title>
+    <link>http://localhost:1313/en/tags/amazon-s3/</link>
+    <description>Recent content in Amazon S3 on Eric Yawilhit</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 27 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/en/tags/amazon-s3/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AWS Infrastructure as Code: Deploying TechSahel with Terraform</title>
+      <link>http://localhost:1313/en/posts/techsahel/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/en/posts/techsahel/</guid>
+      <description>Deploying a web application on AWS with Terraform: network design, EC2 hosting, PostgreSQL on RDS, image storage on S3, and permissions and secrets management.</description>
+    </item>
+  </channel>
+</rss>

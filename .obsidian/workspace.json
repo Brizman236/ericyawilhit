@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content/posts/nexgen-lab3-part2.fr.md",
+                "file": "content/posts/techsahel.en.md",
                 "mode": "source",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "nexgen-lab3-part2.fr"
+              "title": "techsahel.en"
             }
           },
           {
@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content/posts/nexgen-lab3-part3.en.md",
+                "file": "content/posts/techsahel.fr.md",
                 "mode": "source",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "nexgen-lab3-part3.en"
+              "title": "techsahel.fr"
             }
           }
         ]
@@ -201,34 +201,36 @@
   },
   "active": "1e7cab2eaf92556d",
   "lastOpenFiles": [
-    "static/images/Unconfirmed 182741.crdownload",
-    "static/images/Unconfirmed 68548.crdownload",
-    "static/images/Unconfirmed 174535.crdownload",
-    "content/posts/nexgen-lab3-part1.fr.md",
-    "content/posts/nexgen-lab3-part2.en.md",
-    "content/posts/nexgen-lab3-part2.fr.md",
+    "content/posts/techsahel.fr.md",
+    "public/images/techsahel.cover.en.png",
+    "static/images/techsahel.cover.en.png",
+    "static/images/Unconfirmed 476195.crdownload",
+    "public/images/techsahel.cover.fr.png",
+    "static/images/techsahel.cover.fr.png",
+    "static/images/Unconfirmed 439788.crdownload",
+    "content/posts/techsahel.en.md",
+    "public/en/tags/active-directory/index.xml",
+    "public/en/categories/homelab/index.xml",
+    "public/en/tags/windows-server/page/1/index.html",
+    "public/en/tags/windows-server/page/1",
+    "public/en/tags/windows-server/page",
+    "public/en/tags/windows-server/index.xml",
+    "public/en/tags/windows-server/index.html",
+    "public/en/tags/windows-server",
+    "content/posts/declaration-cotonou.fr.md",
+    "public/images/Pasted image 20261027134515.png",
+    "public/images/Pasted image 20261027134442.png",
+    "public/images/Pasted image 20261027134729.png",
+    "public/images/Pasted image 20261027134615.png",
+    "public/images/techsahel-infrastructure.fr.png",
+    "static/images/Pasted image 20261027134515.png",
     "content/posts/nexgen-lab3-part3.fr.md",
     "content/posts/nexgen-lab3-part3.en.md",
+    "content/posts/nexgen-lab3-part2.fr.md",
+    "content/posts/nexgen-lab3-part1.fr.md",
+    "content/posts/nexgen-lab3-part2.en.md",
     "content/posts/lab3-pki-signature.fr.md",
     "content/posts/nexgen-lab-2.fr.md",
-    "public/images/nexgen-lab3-part3.en.png",
-    "static/images/nexgen-lab3-part3.en.png",
-    "static/images/Unconfirmed 684496.crdownload",
-    "public/images/nexgen-lab3-part3.fr.png",
-    "static/images/nexgen-lab3-part3.fr.png",
-    "static/images/Unconfirmed 209341.crdownload",
-    "public/images/Pasted image 20260901122220.png",
-    "public/images/Pasted image 20260901122141.png",
-    "public/images/Pasted image 20260901114647.png",
-    "public/images/Pasted image 20260901114554.png",
-    "public/images/Pasted image 20260901112540.png",
-    "public/images/Pasted image 20260901112324.png",
-    "public/tags/gmsa/index.xml",
-    "public/tags/windows-laps/page/1/index.html",
-    "public/tags/windows-laps/page/1",
-    "public/tags/windows-laps/page",
-    "public/tags/windows-laps/index.xml",
-    "public/tags/windows-laps/index.html",
     "content/posts/nexgen-lab3-part1.en.md",
     "content/posts/declaration-cotonou.en.md",
     "content/about.en.md",
@@ -240,7 +242,6 @@
     "content/posts/lab2-crl-ocsp.en.md",
     "content/posts/lab2-crl-ocsp.fr.md",
     "images/topologie-lab2-crl-ocsp.png.md",
-    "content/posts/declaration-cotonou.fr.md",
     "content/posts/nexgen-lab.md",
     "www.linkedin.com/in/eric-yawilhit.md"
   ]

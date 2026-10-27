@@ -6,8 +6,15 @@
     <description>Recent content on Eric Yawilhit</description>
     <generator>Hugo</generator>
     <language>fr</language>
-    <lastBuildDate>Tue, 01 Sep 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 27 Oct 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/fr/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AWS Infrastructure as Code : Déployer TechSahel avec Terraform</title>
+      <link>http://localhost:1313/fr/posts/techsahel/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/fr/posts/techsahel/</guid>
+      <description>Déploiement d&amp;#39;une application web sur AWS avec Terraform : conception du réseau, hébergement sur EC2, base PostgreSQL sur RDS, stockage des images sur S3 et gestion des permissions et des secrets.</description>
+    </item>
     <item>
       <title>Sécurisation d&#39;Active Directory : Protection des identités, des identifiants et de l&#39;authentification (Partie 3)</title>
       <link>http://localhost:1313/fr/posts/nexgen-lab3-part3/</link>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<html lang="fr" dir="auto" data-theme="auto">
 
 <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,7 +10,7 @@
 <meta name="description" content="Lab writeups, identity management, PKI, and cloud infrastructure notes.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/tags/openssl/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.5083c33685a4ff88abc5bb13716bb4788ec50e34c345d05338b935588efeb34a.css" integrity="sha256-UIPDNoWk/4irxbsTcWu0eI7FDjTDRdBTOLk1WI7&#43;s0o=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.b5fd263ccae51d606533024090f1c905cbe0c43031a573aaf3816fbfe03073ad.css" integrity="sha256-tf0mPMrlHWBlMwJAkPHJBcvgxDAxpXOq84Fvv&#43;Awc60=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-96x96.png">
@@ -19,8 +19,8 @@
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="http://localhost:1313/tags/openssl/index.xml" title="rss">
-<link rel="alternate" hreflang="fr" href="http://localhost:1313/fr/tags/openssl/">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/tags/openssl/">
+<link rel="alternate" hreflang="fr" href="http://localhost:1313/tags/openssl/">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/en/tags/openssl/">
 <noscript>
     <style>
         #theme-toggle,
@@ -139,26 +139,26 @@
                 </button>
                     <ul class="lang-switch"><li>|</li>
                         <li>
-                            <a href="http://localhost:1313/fr/" title="FR"
-                                aria-label="FR">Fr</a>
+                            <a href="http://localhost:1313/en/" title="EN"
+                                aria-label="EN">En</a>
                         </li>
                     </ul>
             </div>
         </div>
         <ul id="menu">
             <li>
-                <a href="http://localhost:1313/about/" title="About">
-                    <span>About</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/posts/" title="Posts">
-                    <span>Posts</span>
+                <a href="http://localhost:1313/posts/" title="Articles">
+                    <span>Articles</span>
                 </a>
             </li>
             <li>
                 <a href="http://localhost:1313/tags/" title="Tags">
                     <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="À propos">
+                    <span>À propos</span>
                 </a>
             </li>
         </ul>
@@ -173,19 +173,19 @@
 
 <article class="post-entry tag-entry"> 
 <figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/lab2-cover.png" alt="Lab 2 — CRL and OCSP">
+        <img loading="lazy" src="http://localhost:1313/images/lab2-cover.png" alt="Lab 2 — CRL et OCSP">
 </figure>
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Lab 2 — CRL and OCSP: Implementing Revocation in a PKI with OpenSSL
+    <h2 class="entry-hint-parent">Lab 2 — CRL et OCSP : Implémenter la révocation dans une PKI avec OpenSSL
     </h2>
   </header>
   <div class="entry-content">
-    <p>Context &amp; Objectives In Lab 1, I configured a complete PKI architecture consisting of a Root CA, an Intermediate CA, and a WEB server using HTTPS. The trust chain was successfully validated from a Windows client.
-However, this infrastructure has a critical gap: the absence of a certificate revocation mechanism. In the current state of the Lab, if the WEB server’s private key is compromised before its expiration date, the client will continue to trust the certificate as long as it has not yet expired. This could lead to a Man-In-The-Middle attack. The risk concerns not only the WEB server’s private key, but also the private key of the Intermediate CA. Therefore, a revocation mechanism must be implemented to reduce the risk.
+    <p>Contexte &amp; Objectifs Dans le Lab 1, j’ai configuré une architecture PKI complète comportant une Root CA, un Intermediate CA et un Seveur WEB utilisant du HTTPS. La chaîne de confiance a été validée avec succès depuis un client Windows.
+Cependant cette infrastructure présente une lacune critique : absence d’un mécanisme de révocation de certificat. Dans l’état actuel du Lab, si la clé privée du serveur WEB vient à être compromise avant la date d’expiration, le client fera toujours confiance au certificat si celui-ci n’a pas encore atteint sa date d’expiration. Cela conduira à une attaque de Man In The Middle. Non seulement le risque se présente du côté de la clé privée du serveur WEB, mais aussi du côté de celle de l’Intermediate CA. De ce fait un mécanisme de révocation doit être implémenté pour réduire le risque.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2026-03-19 00:00:00 +0000 UTC'>March 19, 2026</span></footer>
-  <a class="entry-link" aria-label="post link to Lab 2 — CRL and OCSP: Implementing Revocation in a PKI with OpenSSL" href="http://localhost:1313/posts/lab2-crl-ocsp/"></a>
+  <footer class="entry-footer"><span title='2026-03-19 00:00:00 +0000 UTC'>19 mars 2026</span></footer>
+  <a class="entry-link" aria-label="post link to Lab 2 — CRL et OCSP : Implémenter la révocation dans une PKI avec OpenSSL" href="http://localhost:1313/posts/lab2-crl-ocsp/"></a>
 </article>
     </main>
     

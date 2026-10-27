@@ -5,15 +5,15 @@
     <link>http://localhost:1313/tags/windows-server/</link>
     <description>Recent content in Windows Server on Eric Yawilhit</description>
     <generator>Hugo</generator>
-    <language>en</language>
+    <language>fr</language>
     <lastBuildDate>Mon, 24 Aug 2026 23:24:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/windows-server/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Hardening Active Directory: Enterprise Access Model &amp; Administrative Tiering (Part 2)</title>
+      <title>Sécurisation d&#39;Active Directory : Enterprise Access Model &amp; Segmentation Administrative (Partie 2)</title>
       <link>http://localhost:1313/posts/nexgen-lab3-part2/</link>
       <pubDate>Mon, 24 Aug 2026 23:24:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/nexgen-lab3-part2/</guid>
-      <description>Implementing Microsoft&amp;rsquo;s Enterprise Access Model in Active Directory through OU restructuring, administrative privilege delegation, and Deny Logon GPO enforcement.</description>
+      <description>Mise en œuvre du modèle d&amp;rsquo;accès d&amp;rsquo;entreprise de Microsoft dans Active Directory via la restructuration des OU, la délégation des privilèges administratifs et l&amp;rsquo;application des GPO de refus d&amp;rsquo;ouverture de session.</description>
     </item>
   </channel>
 </rss>

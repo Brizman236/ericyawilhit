@@ -5,9 +5,58 @@
     <link>http://localhost:1313/tags/</link>
     <description>Recent content in Tags on Eric Yawilhit</description>
     <generator>Hugo</generator>
-    <language>en</language>
-    <lastBuildDate>Tue, 01 Sep 2026 00:00:00 +0000</lastBuildDate>
+    <language>fr</language>
+    <lastBuildDate>Tue, 27 Oct 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Amazon RDS</title>
+      <link>http://localhost:1313/tags/amazon-rds/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/amazon-rds/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Amazon S3</title>
+      <link>http://localhost:1313/tags/amazon-s3/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/amazon-s3/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>AWS</title>
+      <link>http://localhost:1313/tags/aws/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/aws/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cloud Engineering</title>
+      <link>http://localhost:1313/tags/cloud-engineering/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/cloud-engineering/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>EC2</title>
+      <link>http://localhost:1313/tags/ec2/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ec2/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>IAM</title>
+      <link>http://localhost:1313/tags/iam/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/iam/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Terraform</title>
+      <link>http://localhost:1313/tags/terraform/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/terraform/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Active Directory</title>
       <link>http://localhost:1313/tags/active-directory/</link>
@@ -16,10 +65,10 @@
       <description></description>
     </item>
     <item>
-      <title>Cybersecurity</title>
-      <link>http://localhost:1313/tags/cybersecurity/</link>
+      <title>Cybersécurité</title>
+      <link>http://localhost:1313/tags/cybers%C3%A9curit%C3%A9/</link>
       <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tags/cybersecurity/</guid>
+      <guid>http://localhost:1313/tags/cybers%C3%A9curit%C3%A9/</guid>
       <description></description>
     </item>
     <item>
@@ -27,13 +76,6 @@
       <link>http://localhost:1313/tags/gmsa/</link>
       <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/tags/gmsa/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>IAM</title>
-      <link>http://localhost:1313/tags/iam/</link>
-      <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tags/iam/</guid>
       <description></description>
     </item>
     <item>
@@ -198,17 +240,17 @@
       <description></description>
     </item>
     <item>
-      <title>Africa</title>
-      <link>http://localhost:1313/tags/africa/</link>
+      <title>Afrique</title>
+      <link>http://localhost:1313/tags/afrique/</link>
       <pubDate>Tue, 17 Mar 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tags/africa/</guid>
+      <guid>http://localhost:1313/tags/afrique/</guid>
       <description></description>
     </item>
     <item>
-      <title>Digital-Sovereignty</title>
-      <link>http://localhost:1313/tags/digital-sovereignty/</link>
+      <title>Souveraineté-Numérique</title>
+      <link>http://localhost:1313/tags/souverainet%C3%A9-num%C3%A9rique/</link>
       <pubDate>Tue, 17 Mar 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tags/digital-sovereignty/</guid>
+      <guid>http://localhost:1313/tags/souverainet%C3%A9-num%C3%A9rique/</guid>
       <description></description>
     </item>
   </channel>

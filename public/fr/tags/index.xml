@@ -6,8 +6,57 @@
     <description>Recent content in Tags on Eric Yawilhit</description>
     <generator>Hugo</generator>
     <language>fr</language>
-    <lastBuildDate>Tue, 01 Sep 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 27 Oct 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/fr/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Amazon RDS</title>
+      <link>http://localhost:1313/fr/tags/amazon-rds/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/fr/tags/amazon-rds/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Amazon S3</title>
+      <link>http://localhost:1313/fr/tags/amazon-s3/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/fr/tags/amazon-s3/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>AWS</title>
+      <link>http://localhost:1313/fr/tags/aws/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/fr/tags/aws/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cloud Engineering</title>
+      <link>http://localhost:1313/fr/tags/cloud-engineering/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/fr/tags/cloud-engineering/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>EC2</title>
+      <link>http://localhost:1313/fr/tags/ec2/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/fr/tags/ec2/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>IAM</title>
+      <link>http://localhost:1313/fr/tags/iam/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/fr/tags/iam/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Terraform</title>
+      <link>http://localhost:1313/fr/tags/terraform/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/fr/tags/terraform/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Active Directory</title>
       <link>http://localhost:1313/fr/tags/active-directory/</link>
@@ -27,13 +76,6 @@
       <link>http://localhost:1313/fr/tags/gmsa/</link>
       <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/fr/tags/gmsa/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>IAM</title>
-      <link>http://localhost:1313/fr/tags/iam/</link>
-      <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/fr/tags/iam/</guid>
       <description></description>
     </item>
     <item>

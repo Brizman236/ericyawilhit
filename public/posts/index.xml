@@ -5,64 +5,71 @@
     <link>http://localhost:1313/posts/</link>
     <description>Recent content in Posts on Eric Yawilhit</description>
     <generator>Hugo</generator>
-    <language>en</language>
-    <lastBuildDate>Tue, 01 Sep 2026 00:00:00 +0000</lastBuildDate>
+    <language>fr</language>
+    <lastBuildDate>Tue, 27 Oct 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/posts/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Active Directory Hardening: Identity, Credential &amp; Authentication Protection (Part 3)</title>
+      <title>AWS Infrastructure as Code : Déployer TechSahel avec Terraform</title>
+      <link>http://localhost:1313/posts/techsahel/</link>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/techsahel/</guid>
+      <description>Déploiement d&amp;#39;une application web sur AWS avec Terraform : conception du réseau, hébergement sur EC2, base PostgreSQL sur RDS, stockage des images sur S3 et gestion des permissions et des secrets.</description>
+    </item>
+    <item>
+      <title>Sécurisation d&#39;Active Directory : Protection des identités, des identifiants et de l&#39;authentification (Partie 3)</title>
       <link>http://localhost:1313/posts/nexgen-lab3-part3/</link>
       <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/nexgen-lab3-part3/</guid>
-      <description>A practical implementation of Active Directory hardening from an IAM perspective, covering administrative tiering, gMSA migration, Windows LAPS, and authentication policy hardening.</description>
+      <description>Mise en œuvre pratique du durcissement d&amp;rsquo;Active Directory sous l&amp;rsquo;angle IAM, avec la migration vers les gMSA, Windows LAPS et le durcissement des politiques d&amp;rsquo;authentification.</description>
     </item>
     <item>
-      <title>Hardening Active Directory: Enterprise Access Model &amp; Administrative Tiering (Part 2)</title>
+      <title>Sécurisation d&#39;Active Directory : Enterprise Access Model &amp; Segmentation Administrative (Partie 2)</title>
       <link>http://localhost:1313/posts/nexgen-lab3-part2/</link>
       <pubDate>Mon, 24 Aug 2026 23:24:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/nexgen-lab3-part2/</guid>
-      <description>Implementing Microsoft&amp;rsquo;s Enterprise Access Model in Active Directory through OU restructuring, administrative privilege delegation, and Deny Logon GPO enforcement.</description>
+      <description>Mise en œuvre du modèle d&amp;rsquo;accès d&amp;rsquo;entreprise de Microsoft dans Active Directory via la restructuration des OU, la délégation des privilèges administratifs et l&amp;rsquo;application des GPO de refus d&amp;rsquo;ouverture de session.</description>
     </item>
     <item>
-      <title>Lab 3/5 (Part 1): The Emergency Active Directory Audit</title>
+      <title>Lab 3/5 (Partie 1) : L&#39;Audit d&#39;Urgence Active Directory</title>
       <link>http://localhost:1313/posts/nexgen-lab3-part1/</link>
       <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/nexgen-lab3-part1/</guid>
-      <description>Addressing the security risks of an SSO federating an unhardened directory, this technical guide details an emergency Active Directory audit. Through a hands-on lab using Wazuh, PowerShell, and GPOs, discover how to quantify identity vulnerabilities (Kerberoasting, missing tiering, insecure service accounts) before remediating the source directory.</description>
+      <description>Face aux risques de compromission liés à un SSO fédérant un annuaire non durci, ce guide technique détaille l&amp;#39;audit d&amp;#39;urgence d&amp;#39;un domaine Active Directory. À travers un laboratoire pratique utilisant Wazuh, PowerShell et GPO, découvrez comment quantifier les failles d&amp;#39;identités (Kerberoasting, tiering absent, comptes de service vulnérables) avant d&amp;#39;engager la remédiation de l&amp;#39;annuaire source.</description>
     </item>
     <item>
-      <title>Securing File Sharing: Implementing RBAC and JIT Provisioning with Keycloak and Nextcloud</title>
+      <title>Sécuriser le Partage de Fichiers : Implémentation du RBAC et du Provisioning JIT avec Keycloak et Nextcloud</title>
       <link>http://localhost:1313/posts/nexgen-lab-2/</link>
       <pubDate>Fri, 05 Jun 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/nexgen-lab-2/</guid>
-      <description>Discover how to implement tight, automated role-based access control (RBAC). This hands-on guide walks through interconnecting Keycloak and Nextcloud via the Social Login app, passing the &amp;#39;groups&amp;#39; claim, and Just-In-Time (JIT) provisioning to dynamically partition team folders.</description>
+      <description>Découvrez comment implémenter une gestion des accès basée sur les rôles (RBAC) étanche et automatisée. Ce guide pratique détaille l&amp;#39;interconnexion entre Keycloak et Nextcloud via l&amp;#39;application Social Login, la transmission de la claim &amp;#39;groups&amp;#39;, et le provisioning Just-In-Time (JIT) pour cloisonner dynamiquement les dossiers d&amp;#39;équipe.</description>
     </item>
     <item>
-      <title>Federating Enterprise Identity: Deploying a Sovereign SSO Architecture with FreeIPA and Keycloak</title>
+      <title>Fédérer l&#39;Identité d&#39;Entreprise : Déploiement d&#39;une Architecture SSO Souveraine avec FreeIPA et Keycloak</title>
       <link>http://localhost:1313/posts/nexgen-lab-1/</link>
       <pubDate>Thu, 28 May 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/nexgen-lab-1/</guid>
-      <description>Faced with the risks of scattered identities and dormant accounts, this technical guide walks through building a robust IAM infrastructure. Through a hands-on lab interconnecting FreeIPA (LDAP/Kerberos) and Keycloak, discover how to centralize authentication and implement an SSO mechanism via OpenID Connect (OIDC) to secure critical applications like Gitea and Grafana.</description>
+      <description>Face aux risques d&amp;#39;éparpillement des identités et des comptes dormants, ce guide technique détaille la mise en place d&amp;#39;une infrastructure IAM robuste. À travers un laboratoire pratique interconnectant FreeIPA (LDAP/Kerberos) et Keycloak, découvrez comment centraliser l&amp;#39;authentification et implémenter un mécanisme SSO via OpenID Connect (OIDC) pour sécuriser des applications critiques comme Gitea et Grafana.</description>
     </item>
     <item>
-      <title>Implementing a PKI with SoftHSM2 and PAdES: Securing the Issuance of University Diplomas with PyHanko</title>
+      <title>Implémenter une PKI avec SoftHSM2 et PAdES : Sécuriser la délivrance des diplômes universitaires avec PyHanko</title>
       <link>http://localhost:1313/posts/lab3-pki-signature/</link>
       <pubDate>Fri, 17 Apr 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/lab3-pki-signature/</guid>
-      <description>Faced with the widespread issue of diploma forgery, this technical guide details the implementation of a sovereign trust infrastructure. Through a practical laboratory using SoftHSM2, OpenSSL, and PyHanko, discover how PAdES-LTV digital signatures can guarantee the authenticity and integrity of university degrees, instantly verifiable by recruiters through Adobe Acrobat.</description>
+      <description>Face au fléau de la falsification des diplômes, ce guide technique détaille la mise en place d&amp;#39;une infrastructure de confiance (PKI) souveraine. À travers un laboratoire pratique utilisant SoftHSM2, OpenSSL et PyHanko, découvrez comment la signature numérique PAdES-LTV permet de garantir l&amp;#39;authenticité et l&amp;#39;intégrité des titres universitaires, vérifiables instantanément par les recruteurs via Adobe Acrobat</description>
     </item>
     <item>
-      <title>Lab 2 — CRL and OCSP: Implementing Revocation in a PKI with OpenSSL</title>
+      <title>Lab 2 — CRL et OCSP : Implémenter la révocation dans une PKI avec OpenSSL</title>
       <link>http://localhost:1313/posts/lab2-crl-ocsp/</link>
       <pubDate>Thu, 19 Mar 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/lab2-crl-ocsp/</guid>
-      <description>How to implement CRL and OCSP in a complete PKI with OpenSSL. Certificate revocation, OCSP Responder, and Apache Reverse Proxy.</description>
+      <description>Comment implémenter CRL et OCSP dans une PKI complète avec OpenSSL. Révocation de certificats, OCSP Responder et Reverse Proxy Apache.</description>
     </item>
     <item>
-      <title>The Cotonou Declaration Left Something Out...</title>
+      <title>La Déclaration de Cotonou a oublié quelque chose...</title>
       <link>http://localhost:1313/posts/declaration-cotonou/</link>
       <pubDate>Tue, 17 Mar 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/declaration-cotonou/</guid>
-      <description>African ministers signed the Cotonou Declaration with immense digital ambitions. But a fundamental infrastructure was forgotten: the PKI.</description>
+      <description>Les ministres africains ont signé la Déclaration de Cotonou avec des ambitions numériques immenses. Mais une infrastructure fondamentale a été oubliée : la PKI.</description>
     </item>
   </channel>
 </rss>
