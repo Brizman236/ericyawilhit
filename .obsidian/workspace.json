@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content/posts/techsahel.en.md",
+                "file": "content/about.en.md",
                 "mode": "source",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "techsahel.en"
+              "title": "about.en"
             }
           },
           {
@@ -201,6 +201,7 @@
   },
   "active": "1e7cab2eaf92556d",
   "lastOpenFiles": [
+    "content/posts/techsahel.en.md",
     "content/posts/techsahel.fr.md",
     "public/images/techsahel.cover.en.png",
     "static/images/techsahel.cover.en.png",
@@ -208,7 +209,6 @@
     "public/images/techsahel.cover.fr.png",
     "static/images/techsahel.cover.fr.png",
     "static/images/Unconfirmed 439788.crdownload",
-    "content/posts/techsahel.en.md",
     "public/en/tags/active-directory/index.xml",
     "public/en/categories/homelab/index.xml",
     "public/en/tags/windows-server/page/1/index.html",

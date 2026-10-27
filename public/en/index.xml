@@ -76,8 +76,11 @@
       <link>http://localhost:1313/en/about/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/en/about/</guid>
-      <description>&lt;p&gt;African digital sovereignty is a summit I&amp;rsquo;m setting out to climb. As a second-year undergraduate student, I&amp;rsquo;m not yet an expert, but I&amp;rsquo;m a passionate practitioner building, day by day, the building blocks of my future expertise.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;My playground: the Labs.&lt;/strong&gt; Convinced that theory alone isn&amp;rsquo;t enough, I&amp;rsquo;ve expanded my learning from &lt;strong&gt;PKI&lt;/strong&gt; (certificate management) to &lt;strong&gt;IAM&lt;/strong&gt; (Identity &amp;amp; Access Management). I document my progress by designing virtual architectures where I simulate real-world environments: directory centralization, SSO, MFA, and securing the identity lifecycle.&lt;/p&gt;</description>
+      <description>&lt;p&gt;About&lt;/p&gt;
+&lt;p&gt;African digital sovereignty is a summit I&amp;rsquo;m setting out to climb.&lt;/p&gt;
+&lt;p&gt;As a cybersecurity student, I&amp;rsquo;m not yet an expert, but I&amp;rsquo;m a passionate practitioner building, day by day, the building blocks of my future expertise.&lt;/p&gt;
+&lt;h2 id=&#34;my-playground-the-labs&#34;&gt;My playground: the Labs&lt;/h2&gt;
+&lt;p&gt;Convinced that theory alone isn&amp;rsquo;t enough, I&amp;rsquo;ve expanded my learning from &lt;strong&gt;PKI&lt;/strong&gt; (Public Key Infrastructure) and digital trust to &lt;strong&gt;IAM&lt;/strong&gt; (Identity &amp;amp; Access Management), Active Directory, Linux, networking, and cloud infrastructure.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -4,11 +4,6 @@ draft: false
 ShowShareButtons: false
 ShowReadingTime: false
 ---
-About
-
-African digital sovereignty is a summit I'm setting out to climb.
-
-As a cybersecurity student, I'm not yet an expert, but I'm a passionate practitioner building, day by day, the building blocks of my future expertise.
 
 ## My playground: the Labs
 
