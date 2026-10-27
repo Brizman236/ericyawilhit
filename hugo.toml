@@ -32,7 +32,7 @@ enableRobotsTXT = true
     [languages.fr.params.profileMode]
       enabled = true
       title = "Eric Yawilhit"
-      subtitle = "Passionné d'infrastructure et de sécurité, je documente ici mes déploiements, architectures de labs et travaux sur la souveraineté numérique"
+      subtitle = "Passionné par les infrastructures et la sécurité, je documente ici mes déploiements, architectures de lab et expériences autour du cloud, de l’infrastructure et de la souveraineté numérique."
       imageUrl = "/images/avatar.jpeg"
       imageTitle = "Eric Yawilhit"
 
@@ -71,7 +71,7 @@ enableRobotsTXT = true
     [languages.en.params.profileMode]
       enabled = true
       title = "Eric Yawilhit"
-      subtitle = "Passionate about infrastructure and security, I document my deployments, lab architectures, and digital sovereignty projects here"
+      subtitle = "Passionate about infrastructure and security, I document my deployments, lab architectures, and hands-on experiments in cloud, infrastructure, and digital sovereignty."
       imageUrl = "/images/avatar-1.webp"
       imageTitle = "Eric Yawilhit"
 
