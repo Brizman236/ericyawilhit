@@ -2,7 +2,7 @@
 title: "Hardening Active Directory: Enterprise Access Model & Administrative Tiering (Part 2)"
 date: 2026-08-24T23:24:00Z
 draft: false
-tags: ["Active Directory", "IAM", "Cybersecurity", "GPO", "Windows Server"]
+tags: ["Active Directory", "IAM", "Cybersecurity", "GPO", "Windows Server", "NexGen"]
 categories: ["Cybersecurity", "Homelab"]
 summary: "Implementing Microsoft's Enterprise Access Model in Active Directory through OU restructuring, administrative privilege delegation, and Deny Logon GPO enforcement."
 showToc: true

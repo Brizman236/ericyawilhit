@@ -2,7 +2,7 @@
 title: "Sécurisation d'Active Directory : Enterprise Access Model & Segmentation Administrative (Partie 2)"
 date: 2026-08-24T23:24:00Z
 draft: false
-tags: ["Active Directory", "IAM", "Cybersécurité", "GPO", "Windows Server"]
+tags: ["Active Directory", "IAM", "Cybersécurité", "GPO", "Windows Server", "NexGen"]
 categories: ["Cybersécurité", "Homelab"]
 summary: "Mise en œuvre du modèle d'accès d'entreprise de Microsoft dans Active Directory via la restructuration des OU, la délégation des privilèges administratifs et l'application des GPO de refus d'ouverture de session."
 showToc: true

@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content/about.en.md",
+                "file": "content/posts/nexgen-lab3-part3.fr.md",
                 "mode": "source",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "about.en"
+              "title": "nexgen-lab3-part3.fr"
             }
           },
           {
@@ -201,6 +201,16 @@
   },
   "active": "1e7cab2eaf92556d",
   "lastOpenFiles": [
+    "content/posts/nexgen-lab3-part3.en.md",
+    "content/posts/nexgen-lab3-part2.fr.md",
+    "content/posts/nexgen-lab3-part2.en.md",
+    "content/posts/nexgen-lab3-part1.fr.md",
+    "content/posts/nexgen-lab3-part1.en.md",
+    "content/posts/nexgen-lab-2.fr.md",
+    "content/posts/nexgen-lab-2.en.md",
+    "content/posts/nexgen-lab-1.fr.md",
+    "content/posts/nexgen-lab-1.en.md",
+    "content/about.en.md",
     "content/posts/techsahel.en.md",
     "content/posts/techsahel.fr.md",
     "public/images/techsahel.cover.en.png",
@@ -225,19 +235,9 @@
     "public/images/techsahel-infrastructure.fr.png",
     "static/images/Pasted image 20261027134515.png",
     "content/posts/nexgen-lab3-part3.fr.md",
-    "content/posts/nexgen-lab3-part3.en.md",
-    "content/posts/nexgen-lab3-part2.fr.md",
-    "content/posts/nexgen-lab3-part1.fr.md",
-    "content/posts/nexgen-lab3-part2.en.md",
     "content/posts/lab3-pki-signature.fr.md",
-    "content/posts/nexgen-lab-2.fr.md",
-    "content/posts/nexgen-lab3-part1.en.md",
     "content/posts/declaration-cotonou.en.md",
-    "content/about.en.md",
-    "content/posts/nexgen-lab-1.fr.md",
     "content/about.fr.md",
-    "content/posts/nexgen-lab-2.en.md",
-    "content/posts/nexgen-lab-1.en.md",
     "content/posts/lab3-pki-signature.en.md",
     "content/posts/lab2-crl-ocsp.en.md",
     "content/posts/lab2-crl-ocsp.fr.md",

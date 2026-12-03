@@ -2,7 +2,7 @@
 title: "Lab 3/5 (Partie 1) : L'Audit d'Urgence Active Directory"
 date: 2026-08-21
 series: ["NexGen Solution Enterprise Security"]
-tags: ["Active Directory", "Audit", "IAM", "Security Engineering"]
+tags: ["Active Directory", "Audit", "IAM", "Security Engineering", "NexGen"]
 description: "Face aux risques de compromission liés à un SSO fédérant un annuaire non durci, ce guide technique détaille l'audit d'urgence d'un domaine Active Directory. À travers un laboratoire pratique utilisant Wazuh, PowerShell et GPO, découvrez comment quantifier les failles d'identités (Kerberoasting, tiering absent, comptes de service vulnérables) avant d'engager la remédiation de l'annuaire source."
 draft: false
 cover:

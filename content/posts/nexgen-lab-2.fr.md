@@ -13,6 +13,7 @@ tags:
   - Keycloak
   - Nextcloud
   - Social Login
+  - NexGen
   - Just-In-Time Provisioning
   - OpenID Connect
 cover:

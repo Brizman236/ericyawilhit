@@ -12,6 +12,7 @@ tags:
   - RBAC
   - Keycloak
   - Nextcloud
+  - NexGen
   - Social Login
   - Just-In-Time Provisioning
   - OpenID Connect

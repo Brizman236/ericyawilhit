@@ -2,7 +2,7 @@
 title: "Lab 3/5 (Part 1): The Emergency Active Directory Audit"
 date: 2026-08-21
 series: ["NexGen Solution Enterprise Security"]
-tags: ["Active Directory", "Audit", "IAM", "Security Engineering"]
+tags: ["Active Directory", "Audit", "IAM", "Security Engineering", "NexGen"]
 draft: false
 description: "Addressing the security risks of an SSO federating an unhardened directory, this technical guide details an emergency Active Directory audit. Through a hands-on lab using Wazuh, PowerShell, and GPOs, discover how to quantify identity vulnerabilities (Kerberoasting, missing tiering, insecure service accounts) before remediating the source directory."
 cover:

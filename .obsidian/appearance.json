@@ -1,5 +1,6 @@
 {
   "interfaceFontFamily": "Google Sans",
   "textFontFamily": "NewComputerModern",
-  "monospaceFontFamily": "Google Sans Code"
+  "monospaceFontFamily": "Google Sans Code",
+  "showRibbon": true
 }

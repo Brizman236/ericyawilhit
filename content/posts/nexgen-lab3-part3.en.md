@@ -2,7 +2,7 @@
 title: "Active Directory Hardening: Identity, Credential & Authentication Protection (Part 3)"
 date: 2026-09-01T00:00:00Z
 draft: false
-tags: ["Active Directory", "IAM", "Cybersecurity", "Windows LAPS", "gMSA", "Kerberos"]
+tags: ["Active Directory", "IAM", "Cybersecurity", "Windows LAPS", "gMSA", "Kerberos", "NexGen"]
 summary: "A practical implementation of Active Directory hardening from an IAM perspective, covering administrative tiering, gMSA migration, Windows LAPS, and authentication policy hardening."
 showToc: true
 TocOpen: false

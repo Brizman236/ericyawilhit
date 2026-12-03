@@ -6,6 +6,7 @@ description: "Face aux risques d'éparpillement des identités et des comptes do
 tags:
   - IAM
   - SSO
+  - NexGen
   - Keycloak
   - FreeIPA
   - OpenID Connect

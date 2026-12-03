@@ -6,6 +6,7 @@ description: "Faced with the risks of scattered identities and dormant accounts,
 tags:
   - IAM
   - SSO
+  - NexGen
   - Keycloak
   - FreeIPA
   - OpenID Connect

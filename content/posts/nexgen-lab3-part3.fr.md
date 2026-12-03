@@ -2,7 +2,7 @@
 title: "Sécurisation d'Active Directory : Protection des identités, des identifiants et de l'authentification (Partie 3)"  
 date: 2026-09-01T00:00:00Z  
 draft: false  
-tags: ["Active Directory", "IAM", "Cybersécurité", "Windows LAPS", "gMSA", "Kerberos"]  
+tags: ["Active Directory", "IAM", "Cybersécurité", "Windows LAPS", "gMSA", "Kerberos", "NexGen"]  
 summary: "Mise en œuvre pratique du durcissement d'Active Directory sous l'angle IAM, avec la migration vers les gMSA, Windows LAPS et le durcissement des politiques d'authentification."  
 showToc: true  
 TocOpen: false  
