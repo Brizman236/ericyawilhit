@@ -3,6 +3,8 @@ title: "Implementing a PKI with SoftHSM2 and PAdES: Securing the Issuance of Uni
 date: 2026-04-17
 draft: false
 description: "Faced with the widespread issue of diploma forgery, this technical guide details the implementation of a sovereign trust infrastructure. Through a practical laboratory using SoftHSM2, OpenSSL, and PyHanko, discover how PAdES-LTV digital signatures can guarantee the authenticity and integrity of university degrees, instantly verifiable by recruiters through Adobe Acrobat."
+tags:
+  - PKI
 cover:
   image: /images/lab3-cover.jpg
   alt: Digital signature of university diplomas

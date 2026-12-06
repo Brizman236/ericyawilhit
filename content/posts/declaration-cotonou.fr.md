@@ -3,7 +3,6 @@ title: La Déclaration de Cotonou a oublié quelque chose...
 date: 2026-03-17
 draft: false
 tags:
-  - PKI
   - Afrique
   - Souveraineté-Numérique
 description: "Les ministres africains ont signé la Déclaration de Cotonou avec des ambitions numériques immenses. Mais une infrastructure fondamentale a été oubliée : la PKI."

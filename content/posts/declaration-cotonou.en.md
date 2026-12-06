@@ -3,7 +3,6 @@ title: "The Cotonou Declaration Left Something Out..."
 date: 2026-03-17
 draft: false
 tags:
-  - PKI
   - Africa
   - Digital-Sovereignty
 description: "African ministers signed the Cotonou Declaration with immense digital ambitions. But a fundamental infrastructure was forgotten: the PKI."
